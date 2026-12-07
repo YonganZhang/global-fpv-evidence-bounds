@@ -1,0 +1,109 @@
+# Reproduction Guide (`REPRODUCE.md`)
+
+This repository supports **three distinct tiers of scientific reproducibility**, separating instant offline verification of physical-economic equations and manuscript statistics from full geospatial preprocessing over separately licensed third-party rasters.
+
+---
+
+## System & Software Requirements
+
+- **Operating System**: Linux, macOS, or Windows (WSL2 recommended)
+- **Hardware**: Any modern x86_64 or ARM64 CPU (`>= 2` cores, `>= 4 GB` RAM for Tiers 1–2; `>= 32 GB` RAM recommended for Tier 3 global raster/partition runs). **No GPU is required.**
+- **Python**: Python `3.10`, `3.11`, or `3.12`
+- **Packages**: Listed in [`requirements.txt`](requirements.txt) (`numpy`, `pandas`, `scipy`, `pyarrow`, `matplotlib`)
+
+Install dependencies into a clean virtual environment:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install --upgrade pip
+python3 -m pip install -r requirements.txt
+```
+
+---
+
+## Tier 1: Offline CPU Physical-Economic & Evaporation Smoke Test (~3 Seconds)
+
+Executes the complete mathematical engine (`src/core/`) end-to-end on a self-contained 120-waterbody multi-archetype benchmark sample (`data/smoke_sample/`) covering boreal lakes, connected mid-latitude reservoirs, access-locked waters, conservation/drying basins, deep/high-wind sites, and high-WACC regions:
+
+```bash
+python3 -m src.verify.run_smoke_test \
+  --data-dir data \
+  --results-dir results
+```
+
+### Verified Invariants (18 Checks)
+1. Plane-of-array solar transposition (`Erbs` diffuse decomposition + `min(|lat|, 20°)` tilt) and Dörenkämper (2021) floating PV thermal cooling efficiency gain relative to land-mounted reference.
+2. Prescribed footprint ceiling `min(c_t * A_i, 30 km^2)` (`30%` reservoirs, `10%` natural lakes) and `0.10 kW m^-2` capacity density.
+3. Strict site-level monotonicity `0 <= G_{L3,i} <= G_{L2.5,i} <= G_{L2,i} <= G_{L1,i}` across all 120 water bodies, endpoint dominance (`upper >= lower`), and protection nesting (`conservative <= core`).
+4. Machine-precision closure (`<= 1e-9 GWh`) of the 14-factor stepwise potential-reduction ledger (`L1 -> L2` and `L2 -> L3`).
+5. Machine-precision additivity (`<= 1e-8 GWh`) of exact order-independent Shapley attributions (`2^5` environmental coalitions and `2^8` techno-economic coalitions).
+6. Exact algebraic agreement (`<= 1e-12 USD MWh^-1`) of the discounted WACC + degradation LCOE solver and boundedness of continuous full-distance road/grid CapEx LCOE.
+7. Monotonicity of Penman-adapted annual evaporation savings (`0 <= W_{L3} <= W_{L2} <= W_{L1}`), Lorenz/Gini concentration shift (`Gini(L3) > Gini(L1)`), lake-to-reservoir share reversal, and `0.1x-10x` multi-rate network expansion with exact two-player road/grid Shapley partitioning.
+
+---
+
+## Tier 2: Offline Reconstruction of 199,976 Water-Body Weights & All 45 Manuscript Benchmarks (~4 Seconds)
+
+Rebuilds all **199,976** water-body contextual weights (`w_e`, `w_d`, `m`) from the frozen LLM score tables and internal-ID mapping (`0` external API calls), verifies the **471** cross-model audit pairs, and reproduces **45** quantitative benchmarks spanning the Abstract, Results (Figs. 1–5), and Extended Data Tables 1–4:
+
+```bash
+python3 -m src.verify.reproduce_manuscript_headlines \
+  --data-dir data \
+  --results-dir results
+```
+
+### Key Benchmarks Reproduced Offline
+- **Global Hierarchy (Abstract, Fig. 1, Extended Data Table 1)**: `L1 = 16,735.03 TWh yr^-1`; `L2 = 3,985.60 TWh yr^-1` core lower (`2,838.14–4,561.28 TWh yr^-1`, `17.0–27.3%` of L1); `L2.5 = 2,586.89 TWh yr^-1`; `L3 = 658.07 TWh yr^-1` core lower (`444.89–1,495.30 TWh yr^-1`, `2.7–8.9%` of L1).
+- **Reduction Mechanisms & Near-Shore Unlocking (Figs. 2–3)**: Ice cover removes `34.2%` of L1; missing road access removes `53.1%` of L2 versus `2.9%` for generation cost; access locks `1,928.82 TWh yr^-1` (`74.6%` of L2.5); `20 km` extensions unlock `+746.33 TWh yr^-1`.
+- **Host Reversal (Fig. 4, Extended Data Table 2)**: Lakes drop from `11,391.09` (L1) to `164.73 TWh yr^-1` (L3), whereas reservoirs retain `493.33` of `5,343.94 TWh yr^-1` (`75.0%` of lower L3).
+- **2090 Ensemble & Network Expansion (Fig. 5)**: `288` late-century trajectories across 4 SSPs and 3 CMIP6 models; `1,260` multi-rate (`0.1x–10x`) expansion runs confirming that `3x` pace captures `~78%` of `10x` unlocked gains under SSP2-4.5.
+- **Robustness & Empirical Plant Validation (Extended Data Table 3)**: LLM weight ablation `alpha in {0, 0.25, 0.5, 0.75}` (`1,130.50`, `879.87`, `658.07`, `469.00 TWh yr^-1`); 2026 GMWID (`769.19 TWh yr^-1`) and GridGrapher (`759.76 TWh yr^-1`) transmission snapshots; independent `scipy.stats.fisher_exact` verification of 18 polygon-verified operating FPV sites (`16/18` reservoirs, `p = 2.59e-14`; `16/18` within `20 km` road & `25 km` grid, `p = 1.70e-8`).
+- **Evaporation & Demand Co-Benefits (Extended Data Table 4)**: `218.94`, `65.28`, and `11.54 km^3 yr^-1` avoided evaporation across `L1`, `L2`, and `L3`; `119 -> 94 -> 14` countries meeting `>= 10%` of national final electricity demand (`25,090.07 TWh yr^-1` across 142 matched countries).
+
+Or execute Tiers 1, 2, and SHA-256 verification together in one command:
+
+```bash
+bash scripts/run_reproduction.sh
+```
+
+---
+
+## Tier 3: Full Global Inventory Pipeline on Authorized Provider Datasets
+
+Because third-party terms prohibit redistributing raw WDPA polygons, LandScan population rasters, proprietary GRanD dam attributes, and OSM geometry layers (see [`DATA_LICENSES.md`](DATA_LICENSES.md)), running the raw 199,976-row geospatial stages requires staging the upstream datasets locally under an environment-configured root directory `FPV_DATA_ROOT` (never hardcode machine-specific paths):
+
+```bash
+export FPV_DATA_ROOT="/path/to/authorized_upstream_inputs"
+```
+
+### Expected Upstream Input Table Schema under `$FPV_DATA_ROOT`
+1. `$FPV_DATA_ROOT/inventory/waterbodies_199976.parquet`: Merged GeoDAR v1.1, GRanD v1.3, and HydroLAKES v1.0 attributes with precomputed constraint columns (`wb_id`, `wb_type`, `country_iso3`, `area_km2`, `lat_deg`, `ice_days`, `in_wdpa_i_iv`, `in_wdpa_any_or_ramsar`, `dryup_known`, `no_observed_dryup`, `min_to_median_area_ratio`, `depth_mean_m`, `gust50_ms`, `wind_downtime_share`, `road_dist_lower_km`, `road_dist_upper_km`, `grid_dist_lower_km`, `grid_dist_upper_km`, `has_hydropower`, `pop_center_dist_km`).
+2. `$FPV_DATA_ROOT/climate/monthly_climatology_199976x12.parquet`: NASA POWER 2019–2023 (and CMIP6/TerraClimate scenario windows) monthly `ghi_wm2`, `temp_c`, `wind_speed_ms`, and `koppen_main`.
+
+### Executing the Full Parameterized Pipeline (`src/pipeline/`)
+
+```bash
+# 1. Full three-level + L2.5 hierarchy, stepwise ledger, and Penman water-saving evaluation
+python3 -m src.pipeline.cli_full_pipeline \
+  --data-root "${FPV_DATA_ROOT}" \
+  --llm-dir data/llm_scores \
+  --wacc-csv data/aggregates/country_cost_trajectories_wacc_learning.csv \
+  --out-dir outputs/full_run
+
+# 2. Continuous full-distance road + transmission connection-cost LCOE test (Extended Data Table 3)
+python3 -m src.pipeline.continuous_connection_lcoe \
+  --inventory "${FPV_DATA_ROOT}/inventory/waterbodies_199976.parquet" \
+  --evaluated outputs/full_run/evaluated_core_lower.parquet \
+  --out-csv outputs/full_run/continuous_lcoe_sensitivity.csv
+
+# 3. Exact order-independent Shapley attribution & Lorenz/Gini concentration (Figs. 2c, 3d-e)
+python3 -m src.pipeline.shapley_and_inequality \
+  --evaluated outputs/full_run/evaluated_core_lower.parquet \
+  --out-dir outputs/full_run/attribution_and_gini
+
+# 4. Operating inland-water FPV host enrichment test (Extended Data Table 3)
+python3 -m src.pipeline.operating_site_enrichment \
+  --enrichment-csv data/aggregates/operating_fpv_enrichment.csv \
+  --out-json outputs/full_run/operating_fpv_fisher_audit.json
+```

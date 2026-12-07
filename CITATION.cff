@@ -1,21 +1,23 @@
 cff-version: 1.2.0
-message: "If you use this repository, cite the software/data release and the associated paper."
-title: "Global FPV evidence-bounded resource assessment"
+message: "If you use this software or aggregate benchmark archive, please cite the accompanying manuscript."
+title: "Three-level potential assessment of global floating photovoltaics: potential-reduction mechanisms and spatiotemporal patterns"
 type: software
-version: 1.0.2-v118
-date-released: 2026-07-15
-repository-code: "https://github.com/YonganZhang/global-fpv-evidence-bounds"
 license: MIT
+version: "1.2.0"
+date-released: "2026-12-08"
+repository-code: "https://github.com/YonganZhang/global-fpv-evidence-bounds"
 authors:
   - family-names: Zhang
     given-names: Yongan
-  - family-names: Jiang
-    given-names: Yujie
-  - family-names: Li
-    given-names: Xiaoyuan
   - family-names: Guo
     given-names: Zhiling
+  - family-names: Li
+    given-names: Xiaoyuan
+  - family-names: Dong
+    given-names: Kechuan
   - family-names: Chen
     given-names: Yuntian
+  - family-names: Zeng
+    given-names: Zhenzhong
   - family-names: Yan
     given-names: Jinyue

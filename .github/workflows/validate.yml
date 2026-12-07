@@ -1,12 +1,20 @@
-name: validate-open-release
+name: verify-open-science-reproduction
 on:
   push:
+    branches: [main]
   pull_request:
+    branches: [main]
 jobs:
-  validate:
+  reproduce-and-verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
-      - run: uv sync --locked
-      - run: uv run python scripts/validate_release.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install scientific dependencies
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+      - name: Run offline CPU smoke test and 45-headline reproduction
+        run: bash scripts/run_reproduction.sh
+      - name: Verify cryptographic SHA-256 manifest
+        run: python -m src.verify.verify_checksums --root .
