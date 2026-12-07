@@ -118,7 +118,7 @@ from src.verify.run_smoke_test import run_smoke_pipeline
 
 summary = run_smoke_pipeline(Path("data"), Path("results/demo"))
 print("Invariants passed:", summary["invariants_passed"])
-print("Lower-endpoint totals (GWh/yr):", summary["totals_lower_gwh"])
+print("Sample potentials (TWh/yr):", summary["sample_potentials_twh_yr"])
 ```
 
 ---
