@@ -1,0 +1,2525 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Global Floating Photovoltaics — Three-Level Potential, Access Bottlenecks &amp; 2090 Pathways</title>
+  <meta name="description" content="Interactive open-science showcase for Three-level potential assessment of global floating photovoltaics: potential-reduction mechanisms and spatiotemporal patterns.">
+  <meta property="og:title" content="Global Floating Photovoltaics — Three-Level Potential &amp; 2090 Pathways">
+  <meta property="og:description" content="Why water is abundant yet onshore roads and power grids decide where floating solar can actually be built—and how 20 km reservoir links unlock global clean energy.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/figures/og-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%230f172a'/%3E%3Cpath d='M8 15l4-6h12l4 6H8z' fill='%2338bdf8'/%3E%3Cpath d='M6 23c3-2 6 2 9 0s6-2 9 0 6 2 6 0' stroke='%232dd4bf' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('fpv-theme');
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+        var savedLang = localStorage.getItem('fpv-lang');
+        if (savedLang === 'zh' || savedLang === 'en') {
+          document.documentElement.setAttribute('data-lang', savedLang);
+          document.documentElement.setAttribute('lang', savedLang === 'zh' ? 'zh-CN' : 'en');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #ffffff;
+      --bg-subtle: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --hero-grad-start: #ffffff;
+      --hero-grad-mid: #f8fafc;
+      --hero-grad-end: #eff8ff;
+      --nav-bg: rgba(255, 255, 255, 0.84);
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ink: #0f172a;
+      --lead: #334155;
+      --muted: #64748b;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --accent-ink: #0369a1;
+      --teal: #0d9488;
+      --teal-soft: #ccfbf1;
+      --teal-ink: #0f766e;
+      --coral: #c85557;
+      --coral-soft: #fee2e2;
+      --coral-ink: #b91c1c;
+      --slate-blue: #537b9a;
+      --slate-soft: #e6eff6;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --btn-primary-bg: #0f172a;
+      --btn-primary-fg: #ffffff;
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 14px 38px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 24px 56px rgba(15, 23, 42, 0.10);
+      --svg-box: #f8fafc;
+      --svg-box-accent: #eff8ff;
+      --svg-box-teal: #f0fdfa;
+      --svg-box-amber: #fffbeb;
+      --svg-end-bg: #0f172a;
+      --svg-end-fg: #ffffff;
+      --svg-end-sub: #bae6fd;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --max-w: 1140px;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --mono: "SFMono-Regular", ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1120;
+      --bg-subtle: #111827;
+      --surface: #131c31;
+      --surface-2: #1e293b;
+      --hero-grad-start: #0f172a;
+      --hero-grad-mid: #131c31;
+      --hero-grad-end: #0c2742;
+      --nav-bg: rgba(11, 17, 32, 0.84);
+      --border: #26334d;
+      --border-strong: #3b4c6b;
+      --ink: #f8fafc;
+      --lead: #cbd5e1;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --accent-ink: #7dd3fc;
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.15);
+      --teal-ink: #5eead4;
+      --coral: #f87171;
+      --coral-soft: rgba(248, 113, 113, 0.15);
+      --coral-ink: #fca5a5;
+      --slate-blue: #7aa6c7;
+      --slate-soft: rgba(122, 166, 199, 0.16);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.15);
+      --btn-primary-bg: #38bdf8;
+      --btn-primary-fg: #0b1120;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 16px 42px rgba(0, 0, 0, 0.36);
+      --shadow-lg: 0 28px 64px rgba(0, 0, 0, 0.55);
+      --svg-box: #18233a;
+      --svg-box-accent: #102a45;
+      --svg-box-teal: #0f2e2e;
+      --svg-box-amber: #2b2110;
+      --svg-end-bg: #38bdf8;
+      --svg-end-fg: #0b1120;
+      --svg-end-sub: #0f172a;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Bilingual visibility rules */
+    html[data-lang="en"] [data-i18n="zh"] { display: none !important; }
+    html[data-lang="zh"] [data-i18n="en"] { display: none !important; }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    img, video {
+      max-width: 100%;
+      display: block;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    .container {
+      width: min(var(--max-w), calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseDot {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.45); }
+      50% { box-shadow: 0 0 0 6px rgba(13, 148, 136, 0); }
+    }
+    @keyframes shimmerBar {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+    @keyframes flowDash {
+      to { stroke-dashoffset: -28; }
+    }
+
+    /* Sticky Apple Frosted Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar-inner {
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 750;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+      display: inline-grid;
+      place-items: center;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.22);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.88rem;
+      font-weight: 550;
+      color: var(--lead);
+    }
+
+    .nav-links a {
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .seg-pill {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+    }
+
+    .seg-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 650;
+      color: var(--muted);
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.10);
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: inline-grid;
+      place-items: center;
+      color: var(--lead);
+      transition: border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Section */
+    .hero-wrap {
+      padding: 34px 0 18px;
+    }
+
+    .hero-card {
+      position: relative;
+      background: linear-gradient(145deg, var(--hero-grad-start) 0%, var(--hero-grad-mid) 58%, var(--hero-grad-end) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 40px 42px 36px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      animation: fadeUp 0.55s ease-out both;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3.5px;
+      background: linear-gradient(90deg, #0284c7, #0d9488, #f59e0b, #c85557, #0284c7);
+      background-size: 200% 100%;
+      animation: shimmerBar 8s linear infinite;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.22fr 0.92fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      font-size: 0.78rem;
+      font-weight: 650;
+      letter-spacing: 0.015em;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--teal);
+      animation: pulseDot 2.4s infinite;
+    }
+
+    .hero-title {
+      font-size: clamp(1.75rem, 3.1vw, 2.48rem);
+      font-weight: 800;
+      letter-spacing: -0.032em;
+      line-height: 1.16;
+      color: var(--ink);
+      margin: 0 0 14px;
+      text-wrap: balance;
+    }
+
+    .hero-title .accent-underline {
+      background: linear-gradient(120deg, var(--accent) 0%, var(--teal) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-paper-title {
+      font-size: 0.87rem;
+      font-weight: 550;
+      color: var(--muted);
+      margin: 0 0 14px;
+      padding-left: 11px;
+      border-left: 2.5px solid var(--accent);
+    }
+
+    .hero-lead {
+      font-size: 1.02rem;
+      color: var(--lead);
+      margin: 0 0 22px;
+      line-height: 1.65;
+    }
+
+    .authors-line {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0 0 24px;
+      line-height: 1.55;
+    }
+
+    .authors-line strong {
+      color: var(--ink);
+      font-weight: 650;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 650;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.28);
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* Hero Right Visual Funnel Card */
+    .hero-visual {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 22px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-grid > *,
+    .pillars-grid > *,
+    .episode-tabs > *,
+    .explorer-grid > *,
+    .fig-two-col > *,
+    .cite-grid > * {
+      min-width: 0;
+    }
+
+    .funnel-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.045em;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .funnel-stage {
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .funnel-stage:hover {
+      border-color: var(--accent);
+      transform: translateX(2px);
+    }
+
+    .funnel-stage:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .funnel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .funnel-label {
+      font-size: 0.86rem;
+      font-weight: 720;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tier-chip {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .chip-l1 { background: var(--slate-soft); color: var(--slate-blue); }
+    .chip-l2 { background: var(--teal-soft); color: var(--teal-ink); }
+    .chip-l3 { background: var(--coral-soft); color: var(--coral-ink); }
+
+    .funnel-note {
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 6px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .fill-l1 { width: 100%; background: linear-gradient(90deg, #537b9a, #6996b8); }
+    .fill-l2 { width: 24%; background: linear-gradient(90deg, #0d9488, #2dd4bf); }
+    .fill-l3 { width: 7.5%; background: linear-gradient(90deg, #c85557, #ef4444); }
+
+    .funnel-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .unlock-callout {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px dashed var(--accent);
+      font-size: 0.8rem;
+      color: var(--ink);
+      line-height: 1.48;
+    }
+
+    .unlock-callout strong {
+      color: var(--accent-ink);
+    }
+
+    /* Section Headers */
+    .section {
+      padding: 36px 0 12px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .section-num {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 7px;
+    }
+
+    .section-title {
+      font-size: 1.38rem;
+      font-weight: 780;
+      letter-spacing: -0.022em;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* 3 Core Innovation Cards */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 24px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    .pillar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .pillar-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 720;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .tag-blue { background: var(--accent-soft); color: var(--accent-ink); }
+    .tag-coral { background: var(--coral-soft); color: var(--coral-ink); }
+    .tag-teal { background: var(--teal-soft); color: var(--teal-ink); }
+
+    .pillar-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+    }
+
+    .pillar-title {
+      font-size: 1.12rem;
+      font-weight: 760;
+      letter-spacing: -0.015em;
+      margin: 0 0 10px;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .pillar-desc {
+      font-size: 0.91rem;
+      color: var(--lead);
+      margin: 0 0 16px;
+      line-height: 1.6;
+      flex-grow: 1;
+    }
+
+    .pillar-takeaway {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .pillar-takeaway span {
+      color: var(--ink);
+    }
+
+    /* Video Cinema Section */
+    .cinema-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .episode-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .ep-tab {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .ep-tab:hover {
+      border-color: var(--border-strong);
+    }
+
+    .ep-tab.active {
+      background: var(--surface);
+      border-color: var(--accent);
+      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.10);
+    }
+
+    .ep-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .ep-spec {
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      color: var(--muted);
+      background: var(--surface-2);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .ep-title {
+      font-size: 0.98rem;
+      font-weight: 740;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .ep-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .video-stage {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0f172a;
+      border: 1px solid var(--border);
+    }
+
+    .video-pane {
+      display: none;
+    }
+
+    .video-pane.active {
+      display: block;
+    }
+
+    .video-pane video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0f172a;
+      display: block;
+    }
+
+    .chapter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 4px 2px;
+    }
+
+    .chapter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .chapter-label {
+      font-size: 0.78rem;
+      font-weight: 650;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .chap-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--lead);
+      transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+    }
+
+    .chap-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .chap-time {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+    }
+
+    .video-dl {
+      font-size: 0.83rem;
+      font-weight: 650;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .video-dl:hover {
+      text-decoration: underline;
+    }
+
+    /* Methodology Flow SVG Card */
+    .flow-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .flow-shell svg {
+      display: block;
+      width: 100%;
+      min-width: 780px;
+      height: auto;
+    }
+
+    .flow-anim {
+      stroke-dasharray: 7 7;
+      animation: flowDash 1.5s linear infinite;
+    }
+
+    .flow-caption {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    /* Interactive Strategy Explorer */
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      gap: 18px;
+    }
+
+    .explorer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .exp-kicker {
+      font-size: 0.73rem;
+      font-weight: 720;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .exp-title {
+      font-size: 1.12rem;
+      font-weight: 760;
+      color: var(--ink);
+      margin: 0 0 8px;
+    }
+
+    .exp-lead {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0 0 18px;
+      line-height: 1.55;
+    }
+
+    .reach-buttons, .archetype-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .pill-choice {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.81rem;
+      font-weight: 650;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      color: var(--lead);
+      transition: all 0.18s ease;
+    }
+
+    .pill-choice:hover {
+      border-color: var(--border-strong);
+    }
+
+    .pill-choice.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .meter-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .meter-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .meter-headline {
+      font-size: 1.02rem;
+      font-weight: 760;
+      color: var(--ink);
+    }
+
+    .meter-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal-ink);
+    }
+
+    .meter-bar-wrap {
+      height: 14px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      margin-bottom: 10px;
+    }
+
+    .meter-bar-base {
+      height: 100%;
+      background: #c85557;
+      transition: width 0.4s ease;
+    }
+
+    .meter-bar-gain {
+      height: 100%;
+      background: linear-gradient(90deg, #0284c7, #0d9488);
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .meter-insight {
+      font-size: 0.86rem;
+      color: var(--lead);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .archetype-panel {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .arch-countries {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--teal-ink);
+      margin-bottom: 6px;
+    }
+
+    .arch-bottleneck {
+      font-size: 0.94rem;
+      font-weight: 730;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .arch-action {
+      font-size: 0.86rem;
+      color: var(--lead);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* High-Res Main Figures Gallery */
+    .gallery-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .fig-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+
+    .fig-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .fig-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .fig-media {
+      position: relative;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 14px;
+      cursor: zoom-in;
+    }
+
+    .fig-media img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      margin: 0 auto;
+    }
+
+    .zoom-pill {
+      position: absolute;
+      right: 22px;
+      bottom: 22px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      backdrop-filter: blur(8px);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 650;
+      pointer-events: none;
+      opacity: 0.88;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .fig-media:hover .zoom-pill {
+      opacity: 1;
+      transform: scale(1.03);
+    }
+
+    .fig-body {
+      padding: 20px 24px 22px;
+    }
+
+    .fig-kicker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .fig-kicker {
+      font-size: 0.74rem;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .fig-raw-link {
+      font-size: 0.77rem;
+      font-weight: 650;
+      color: var(--muted);
+    }
+
+    .fig-raw-link:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .fig-title {
+      font-size: 1.14rem;
+      font-weight: 770;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin: 0 0 8px;
+      line-height: 1.32;
+    }
+
+    .fig-desc {
+      font-size: 0.91rem;
+      color: var(--lead);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* Open Science & BibTeX Section */
+    .cite-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .resource-card, .bibtex-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .res-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .res-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: 13px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .res-item:hover {
+      border-color: var(--accent);
+      transform: translateX(2px);
+    }
+
+    .res-name {
+      font-size: 0.91rem;
+      font-weight: 720;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .res-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .res-arrow {
+      font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .bibtex-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      font-size: 0.8rem;
+      font-weight: 680;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .copy-btn.copied {
+      background: var(--teal);
+      color: #ffffff;
+    }
+
+    .bibtex-pre {
+      margin: 0;
+      padding: 16px;
+      border-radius: 13px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      line-height: 1.6;
+      color: var(--lead);
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 48px;
+      padding: 32px 0 44px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .footer strong {
+      color: var(--ink);
+    }
+
+    /* Fullscreen Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(12px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-bar {
+      width: min(1240px, 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #f8fafc;
+      margin-bottom: 12px;
+    }
+
+    .lightbox-caption {
+      font-size: 0.92rem;
+      font-weight: 650;
+    }
+
+    .lightbox-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lb-btn {
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 650;
+    }
+
+    .lb-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .lightbox-img-wrap {
+      max-width: min(1240px, 100%);
+      max-height: calc(100vh - 110px);
+      overflow: auto;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .lightbox-img-wrap img {
+      max-height: calc(100vh - 138px);
+      width: auto;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .pillars-grid,
+      .explorer-grid,
+      .fig-two-col,
+      .cite-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-card {
+        padding: 28px 22px 26px;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: calc(100% - 28px);
+      }
+      .episode-tabs {
+        grid-template-columns: 1fr;
+      }
+      .hero-title {
+        font-size: 1.58rem;
+      }
+      .cinema-card {
+        padding: 14px;
+      }
+      .fig-body {
+        padding: 16px 18px 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Frosted-Glass Apple Navigation -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand" aria-label="Global Floating PV Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M4 11l3-5h10l3 5H4z" fill="#38bdf8"/>
+            <path d="M3 17c2.5-1.8 5 1.8 7.5 0s5-1.8 7.5 0 3.5 1.2 3.5 0" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span data-i18n="en">Global Floating PV</span>
+        <span data-i18n="zh">全球漂浮式光伏三级潜力</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#innovations"><span data-i18n="en">Innovations</span><span data-i18n="zh">核心创新</span></a>
+        <a href="#videos"><span data-i18n="en">1080p Films</span><span data-i18n="zh">解说视频</span></a>
+        <a href="#methodology"><span data-i18n="en">Framework</span><span data-i18n="zh">方法架构</span></a>
+        <a href="#interactive"><span data-i18n="en">Policy Explorer</span><span data-i18n="zh">策略交互</span></a>
+        <a href="#figures"><span data-i18n="en">Figures 1–5</span><span data-i18n="zh">主图图廊</span></a>
+        <a href="#cite"><span data-i18n="en">Code &amp; BibTeX</span><span data-i18n="zh">开源与引用</span></a>
+      </nav>
+
+      <div class="nav-controls">
+        <div class="seg-pill" role="group" aria-label="Language Switcher">
+          <button type="button" class="seg-btn active" data-set-lang="en">EN</button>
+          <button type="button" class="seg-btn" data-set-lang="zh">中文</button>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle Dark Mode" title="Toggle Light / Dark Mode">
+          <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+          </svg>
+          <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Visual Card -->
+    <section class="hero-wrap">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-grid">
+            <div>
+              <div class="hero-badge">
+                <span class="pulse-dot"></span>
+                <span data-i18n="en">Global Open-Science Showcase · Renewable Energy &amp; Infrastructure</span>
+                <span data-i18n="zh">全球开源科学展示 · 水上清洁能源与基础设施规划</span>
+              </div>
+
+              <h1 class="hero-title">
+                <span data-i18n="en">Water is abundant. <span class="accent-underline">Roads and power lines</span> decide where floating solar can actually be built.</span>
+                <span data-i18n="zh">全球并不缺水面，<span class="accent-underline">陆上道路与电网</span>才真正决定水上光伏能否落地。</span>
+              </h1>
+
+              <p class="hero-paper-title">
+                <span data-i18n="en">Three-level potential assessment of global floating photovoltaics: potential-reduction mechanisms and spatiotemporal patterns</span>
+                <span data-i18n="zh">全球漂浮式光伏三级潜力评估：逐级潜力缩减机制与时空格局演进</span>
+              </p>
+
+              <p class="hero-lead">
+                <span data-i18n="en">Global floating solar capacity grew nearly fivefold in five years yet taps less than one-thousandth of inland-water theoretical supply—and nearly 90% clusters in Asia while water-rich Americas and electricity-scarce Africa remain largely untouched. Coupling satellite observations with physical-economic modelling across nearly 200,000 lakes and reservoirs worldwide, we resolve what locks clean water-borne power today and how targeted near-shore links unlock it through 2090.</span>
+                <span data-i18n="zh">五年间全球漂浮式光伏装机激增近五倍，却仍不足内陆水面理论潜力的千分之一，且近九成挤在亚洲，水资源丰沛的美洲与缺电严峻的非洲大片空白。本研究融合多源卫星观测与物理—技术经济耦合模型，评估全球近二十万座湖泊与水库，揭示困住水上清洁电力的核心瓶颈与 2090 破局路径。</span>
+              </p>
+
+              <p class="authors-line">
+                <strong>Yongan Zhang</strong>, <strong>Zhiling Guo*</strong>, Xiaoyuan Li, Kechuan Dong, <strong>Yuntian Chen*</strong>, Zhenzhong Zeng &amp; <strong>Jinyue Yan*</strong><br>
+                <span data-i18n="en">The Hong Kong Polytechnic University · Eastern Institute of Technology, Ningbo · Southern University of Science and Technology</span>
+                <span data-i18n="zh">香港理工大学 · 宁波东方理工大学 · 南方科技大学</span>
+              </p>
+
+              <div class="cta-row">
+                <a href="#videos" class="btn btn-primary">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  <span data-i18n="en">Watch 1080p Research Films</span>
+                  <span data-i18n="zh">观看 1080p 双集导读视频</span>
+                </a>
+                <a href="#figures" class="btn btn-ghost">
+                  <span data-i18n="en">Explore Main Figures 1–5</span>
+                  <span data-i18n="zh">浏览高清主图 1–5</span>
+                </a>
+                <a href="https://github.com/YonganZhang/global-fpv-evidence-bounds" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+                  <span data-i18n="en">GitHub &amp; Open Release &rarr;</span>
+                  <span data-i18n="zh">开源代码与证据库 &rarr;</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Visual Card: Stage-by-Stage Contraction & Access Gap -->
+            <div class="hero-visual" aria-label="Stage-by-stage potential reduction summary">
+              <div class="funnel-kicker">
+                <span data-i18n="en">Three-Level Contraction</span>
+                <span data-i18n="zh">全球湖库潜力逐级缩减全景</span>
+                <span>179 <span data-i18n="en">Countries</span><span data-i18n="zh">个国家/地区</span></span>
+              </div>
+
+              <div class="funnel-stage">
+                <div class="funnel-head">
+                  <span class="funnel-label"><span class="tier-chip chip-l1">L1</span> <span data-i18n="en">Theoretical Potential</span><span data-i18n="zh">理论潜力</span></span>
+                  <span class="funnel-note"><span data-i18n="en">Raw water-cooled solar ceiling</span><span data-i18n="zh">水冷增益下的物理资源上限</span></span>
+                </div>
+                <div class="bar-track"><div class="bar-fill fill-l1"></div></div>
+                <div class="funnel-sub">
+                  <span data-i18n="en">Dominated on paper by vast high-latitude boreal lake belts across Canada, Russia and northern Europe.</span>
+                  <span data-i18n="zh">纸面峰值集中于加拿大、俄罗斯与北欧等高纬度寒带天然湖群。</span>
+                </div>
+              </div>
+
+              <div class="funnel-stage">
+                <div class="funnel-head">
+                  <span class="funnel-label"><span class="tier-chip chip-l2">L2</span> <span data-i18n="en">Practical Potential</span><span data-i18n="zh">实际潜力</span></span>
+                  <span class="funnel-note"><span data-i18n="en">~1/5 to 1/4 retained</span><span data-i18n="zh">考量 6 项环境约束后保留约四分之一</span></span>
+                </div>
+                <div class="bar-track"><div class="bar-fill fill-l2"></div></div>
+                <div class="funnel-sub">
+                  <span data-i18n="en">Accounting for prolonged winter ice, protected areas, seasonal low water and ecological compatibility shifts viability toward mid-latitudes.</span>
+                  <span data-i18n="zh">纳入半年以上冰封期、自然保护区、枯水期萎缩与生态相容性后，重心南移至中低纬度。</span>
+                </div>
+              </div>
+
+              <div class="funnel-stage">
+                <div class="funnel-head">
+                  <span class="funnel-label"><span class="tier-chip chip-l3">L3</span> <span data-i18n="en">Economic Potential</span><span data-i18n="zh">经济潜力</span></span>
+                  <span class="funnel-note"><span data-i18n="en">Concentrated in &lt;200 hubs</span><span data-i18n="zh">考量 8 项技术经济约束后高度集聚</span></span>
+                </div>
+                <div class="bar-track"><div class="bar-fill fill-l3"></div></div>
+                <div class="funnel-sub">
+                  <span data-i18n="en">Fewer than 200 connected mid-latitude water bodies can mobilize half of global deployable floating solar electricity.</span>
+                  <span data-i18n="zh">全球仅不到 200 座路网齐备的中纬度枢纽水体，即可贡献一半以上的可开发经济电力。</span>
+                </div>
+              </div>
+
+              <div class="unlock-callout">
+                <span data-i18n="en"><strong>The Hidden Opportunity:</strong> Nearly half of practical potential already beats cost thresholds yet sits stranded without nearby roads or grids. Extending connections within a <strong>20 km near-shore zone</strong> more than doubles global deployable supply.</span>
+                <span data-i18n="zh"><strong>关键破局点：</strong>近一半实际潜力本身度电成本已具竞争力，仅因缺乏进场道路与输电网而被锁死；打通水库周边 <strong>20 公里近岸接入圈</strong>即可令全球经济可开发潜力翻倍以上。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01. Three Core Innovation Cards -->
+    <section id="innovations" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-num">01</span>
+            <h2 class="section-title">
+              <span data-i18n="en">Three Core Breakthroughs</span>
+              <span data-i18n="zh">三大核心科研突破</span>
+            </h2>
+          </div>
+          <p class="section-subtitle">
+            <span data-i18n="en">Moving global floating solar planning from static surface totals to actionable infrastructure strategy</span>
+            <span data-i18n="zh">推动全球水上光伏评估从“静态数水面”迈向“按瓶颈精准配基建”</span>
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <!-- Pillar 1 -->
+          <article class="pillar-card">
+            <div class="pillar-top">
+              <span class="pillar-tag tag-blue">
+                <span data-i18n="en">Three-Level Framework</span>
+                <span data-i18n="zh">三级耦合框架</span>
+              </span>
+              <span class="pillar-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              </span>
+            </div>
+            <h3 class="pillar-title">
+              <span data-i18n="en">LLM-Assisted Three-Level Global Assessment</span>
+              <span data-i18n="zh">大模型辅助的全球三级潜力评估体系</span>
+            </h3>
+            <p class="pillar-desc">
+              <span data-i18n="en">Earlier global inventories stopped at raw water area or single-tier environmental limits, whereas engineering economics existed only as isolated local case studies. We unify multi-decade satellite water dynamics, water-cooled PV physics, national cost of capital and context-aware ecological and development feasibility across global lakes and reservoirs.</span>
+              <span data-i18n="zh">打破以往“全球评估缺工程经济、局部选址成零星孤岛”的割裂局面，首次在全球尺度贯通多源卫星水体动态、水冷光伏物理模型、国别融资成本与大模型区域生态/开发适宜度赋权，纠偏逾十倍的理论高估。</span>
+            </p>
+            <div class="pillar-takeaway">
+              <span data-i18n="en">Real-world value: <span>Separates unalterable natural limits from solvable infrastructure gaps.</span></span>
+              <span data-i18n="zh">实际价值：<span>清晰剥离“不可逆自然刚性约束”与“可投资破解的基建短板”。</span></span>
+            </div>
+          </article>
+
+          <!-- Pillar 2 -->
+          <article class="pillar-card">
+            <div class="pillar-top">
+              <span class="pillar-tag tag-coral">
+                <span data-i18n="en">Onshore Access Bottleneck</span>
+                <span data-i18n="zh">陆上接入瓶颈</span>
+              </span>
+              <span class="pillar-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              </span>
+            </div>
+            <h3 class="pillar-title">
+              <span data-i18n="en">Missing Roads &amp; Grids Outweigh Plant Cost</span>
+              <span data-i18n="zh">陆上道路与电网缺失远超组件造价限制</span>
+            </h3>
+            <p class="pillar-desc">
+              <span data-i18n="en">Contrary to the conventional belief that floating solar is held back mainly by module and float hardware prices, onshore road, grid and settlement distance constraints exert far stronger impact than plant generation cost on every continent—and over two-thirds of stranded waters face compound multi-infrastructure shortfalls.</span>
+              <span data-i18n="zh">推翻“水上光伏主要卡在组件与浮体造价”的传统成见：在各大洲技术经济缩减中，陆上进场道路与电网缺失的制约强度高达电站自身度电成本的 7–11 倍，且超三分之二受阻水体同时面临两项以上复合接入短板。</span>
+            </p>
+            <div class="pillar-takeaway">
+              <span data-i18n="en">Real-world value: <span>Prioritizes a high-return ≤20 km near-shore feeder zone over wilderness buildout.</span></span>
+              <span data-i18n="zh">实际价值：<span>锁定水库周边 20 公里高回报近岸解锁圈，拒绝盲目向荒野铺网。</span></span>
+            </div>
+          </article>
+
+          <!-- Pillar 3 -->
+          <article class="pillar-card">
+            <div class="pillar-top">
+              <span class="pillar-tag tag-teal">
+                <span data-i18n="en">Host Reversal &amp; 2090 Pathways</span>
+                <span data-i18n="zh">湖库逆转与远期路径</span>
+              </span>
+              <span class="pillar-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </span>
+            </div>
+            <h3 class="pillar-title">
+              <span data-i18n="en">Lake-to-Reservoir Reversal &amp; 2090 Network Pacing</span>
+              <span data-i18n="zh">湖库主客逆转与 2090 基础设施扩网节奏</span>
+            </h3>
+            <p class="pillar-desc">
+              <span data-i18n="en">Winter ice on boreal lakes and built-in dam roads and hydropower lines flip global leadership from natural lakes to mid-latitude reservoirs—protecting fragile natural lake ecosystems. Through 2090, climate warming and cheaper modules alone merely swell stranded supply unless onshore networks expand at a moderate 2.5–3× pace.</span>
+              <span data-i18n="zh">北方天然湖泊漫长冰期与大坝自带路网输电走廊，驱动全球主力载体从天然湖泊彻底逆转为中纬度人工水库，免除开发偏远脆弱天然湖泊的生态代价；面向 2090，唯有以历史 2.5–3 倍的黄金节奏协同扩网，方能兑现气候变暖与光伏降本红利。</span>
+            </p>
+            <div class="pillar-takeaway">
+              <span data-i18n="en">Real-world value: <span>Guides hydro-FPV hybridization and multilateral climate-infrastructure finance.</span></span>
+              <span data-i18n="zh">实际价值：<span>为水光互补改造、国别差异化路线与多边气候基建融资提供定量标尺。</span></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Embedded 1080p Research Films -->
+    <section id="videos" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-num">02</span>
+            <h2 class="section-title">
+              <span data-i18n="en">Watch the Story in 1080p</span>
+              <span data-i18n="zh">1080p 双集科研导读视频</span>
+            </h2>
+          </div>
+          <p class="section-subtitle">
+            <span data-i18n="en">Two-part motion-graphics briefing: Part 1 covers background &amp; framing; Part 2 walks through core discoveries</span>
+            <span data-i18n="zh">上篇剖析现实反差与破局逻辑，下篇精讲四大端口实证发现与远期策略（含同步字幕与章节跳转）</span>
+          </p>
+        </div>
+
+        <div class="cinema-card">
+          <div class="episode-tabs" role="tablist" aria-label="Research Film Episodes">
+            <button type="button" class="ep-tab active" role="tab" aria-selected="true" data-ep="part1">
+              <div class="ep-kicker">
+                <span><span data-i18n="en">Episode 01 · Background &amp; Framing</span><span data-i18n="zh">上篇 · 研究背景与破局逻辑</span></span>
+                <span class="ep-spec">1080p · 03:36</span>
+              </div>
+              <div class="ep-title">
+                <span data-i18n="en">Why 99.9% of Theoretical Water Potential Remains Untapped</span>
+                <span data-i18n="zh">全球湖库漂浮光伏：背景与破局逻辑</span>
+              </div>
+              <div class="ep-desc">
+                <span data-i18n="en">Rapid growth paradox, global geographic mismatch, three prior research streams, and core scientific questions.</span>
+                <span data-i18n="zh">五年五倍高增长下的极低渗透率、全球装机空间倒挂、前人三大流派断档与核心科学问题。</span>
+              </div>
+            </button>
+
+            <button type="button" class="ep-tab" role="tab" aria-selected="false" data-ep="part2">
+              <div class="ep-kicker">
+                <span><span data-i18n="en">Episode 02 · Core Results Walkthrough</span><span data-i18n="zh">下篇 · 四端核心结果精讲</span></span>
+                <span class="ep-spec">1080p · 06:32</span>
+              </div>
+              <div class="ep-title">
+                <span data-i18n="en">Stage-by-Stage Contraction, 20 km Unlocking &amp; 2090 Strategy</span>
+                <span data-i18n="zh">全球湖库漂浮光伏：四端核心结果精讲</span>
+              </div>
+              <div class="ep-desc">
+                <span data-i18n="en">Visual walkthrough of Figs. 1–5: 14-constraint attribution, onshore access lock, lake-to-reservoir flip, and 2090 pacing.</span>
+                <span data-i18n="zh">逐图拆解三级潜力版图、14 因子归因、20 公里近岸解锁、湖库主客逆转与 2090 扩网策略。</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Episode 1 Player -->
+          <div class="video-pane active" id="pane-part1">
+            <div class="video-stage">
+              <video id="video-part1" controls playsinline preload="none" poster="assets/videos/poster-part1.webp">
+                <source src="assets/videos/fpv-part1-bg-1080p.mp4" type="video/mp4">
+                <source src="https://st.yongan.site/share-bj/fpv-ep1-background.mp4" type="video/mp4">
+                <track kind="subtitles" srclang="zh" label="中文讲解字幕" src="assets/videos/fpv-part1-bg.vtt" default>
+              </video>
+            </div>
+            <div class="chapter-bar">
+              <div class="chapter-pills">
+                <span class="chapter-label"><span data-i18n="en">Jump to chapter:</span><span data-i18n="zh">章节快跳：</span></span>
+                <button type="button" class="chap-btn" data-video="video-part1" data-seek="0"><span class="chap-time">00:00</span> <span data-i18n="en">Growth Paradox</span><span data-i18n="zh">高增长反差</span></button>
+                <button type="button" class="chap-btn" data-video="video-part1" data-seek="17"><span class="chap-time">00:17</span> <span data-i18n="en">Spatial Mismatch</span><span data-i18n="zh">全球空间倒挂</span></button>
+                <button type="button" class="chap-btn" data-video="video-part1" data-seek="35"><span class="chap-time">00:35</span> <span data-i18n="en">Three Prior Streams</span><span data-i18n="zh">前人三大流派</span></button>
+                <button type="button" class="chap-btn" data-video="video-part1" data-seek="83"><span class="chap-time">01:23</span> <span data-i18n="en">Three Core Gaps</span><span data-i18n="zh">三道总体缺口</span></button>
+                <button type="button" class="chap-btn" data-video="video-part1" data-seek="140"><span class="chap-time">02:20</span> <span data-i18n="en">Framework Logic</span><span data-i18n="zh">破局评估设计</span></button>
+              </div>
+              <a class="video-dl" href="assets/videos/fpv-part1-bg-1080p.mp4" download>
+                <span data-i18n="en">Download Part 1 (1080p MP4) &darr;</span>
+                <span data-i18n="zh">下载上篇 1080p 视频 &darr;</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Episode 2 Player -->
+          <div class="video-pane" id="pane-part2">
+            <div class="video-stage">
+              <video id="video-part2" controls playsinline preload="none" poster="assets/videos/poster-part2.webp">
+                <source src="assets/videos/fpv-part2-res-1080p.mp4" type="video/mp4">
+                <source src="https://st.yongan.site/share-bj/fpv-ep2-results.mp4" type="video/mp4">
+                <track kind="subtitles" srclang="zh" label="中文讲解字幕" src="assets/videos/fpv-part2-res.vtt" default>
+              </video>
+            </div>
+            <div class="chapter-bar">
+              <div class="chapter-pills">
+                <span class="chapter-label"><span data-i18n="en">Jump to chapter:</span><span data-i18n="zh">章节快跳：</span></span>
+                <button type="button" class="chap-btn" data-video="video-part2" data-seek="0"><span class="chap-time">00:00</span> <span data-i18n="en">Three-Level Map (Fig. 1)</span><span data-i18n="zh">三级潜力版图</span></button>
+                <button type="button" class="chap-btn" data-video="video-part2" data-seek="71"><span class="chap-time">01:11</span> <span data-i18n="en">14-Factor Attribution (Fig. 2)</span><span data-i18n="zh">十四因子归因</span></button>
+                <button type="button" class="chap-btn" data-video="video-part2" data-seek="148"><span class="chap-time">02:28</span> <span data-i18n="en">20 km Near-Shore Unlock (Fig. 3)</span><span data-i18n="zh">20 km 近岸解锁</span></button>
+                <button type="button" class="chap-btn" data-video="video-part2" data-seek="225"><span class="chap-time">03:45</span> <span data-i18n="en">Lake-to-Reservoir Flip (Fig. 4)</span><span data-i18n="zh">湖库主客逆转</span></button>
+                <button type="button" class="chap-btn" data-video="video-part2" data-seek="305"><span class="chap-time">05:05</span> <span data-i18n="en">2090 Network Pacing (Fig. 5)</span><span data-i18n="zh">2090 扩网路径</span></button>
+              </div>
+              <a class="video-dl" href="assets/videos/fpv-part2-res-1080p.mp4" download>
+                <span data-i18n="en">Download Part 2 (1080p MP4) &darr;</span>
+                <span data-i18n="zh">下载下篇 1080p 视频 &darr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Pure-CSS/SVG Methodology Flow -->
+    <section id="methodology" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-num">03</span>
+            <h2 class="section-title">
+              <span data-i18n="en">How the Three-Level Framework Works</span>
+              <span data-i18n="zh">三级耦合评估方法架构</span>
+            </h2>
+          </div>
+          <p class="section-subtitle">
+            <span data-i18n="en">From satellite water-body inventories and water-cooled solar physics to national infrastructure strategies</span>
+            <span data-i18n="zh">从全球卫星湖库底座、水冷物理发电仿真到两阶段约束归因与远期扩网情景</span>
+          </p>
+        </div>
+
+        <div class="flow-shell">
+          <!-- English SVG Flow -->
+          <svg data-i18n="en" viewBox="0 0 980 164" role="img" aria-label="Three-level global floating photovoltaic assessment workflow">
+            <title>Global Floating PV Three-Level Assessment Architecture</title>
+            <!-- Stage 1 -->
+            <rect x="8" y="20" width="204" height="124" rx="16" fill="var(--svg-box)" stroke="var(--border-strong)" stroke-width="1.5"/>
+            <text x="110" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="var(--slate-blue)">STAGE 0 · PHYSICAL BASE</text>
+            <text x="110" y="71" text-anchor="middle" font-size="14" font-weight="750" fill="var(--ink)">Global Lakes &amp; Reservoirs</text>
+            <text x="110" y="93" text-anchor="middle" font-size="11.5" fill="var(--lead)">HydroLAKES + GeoDAR + GRanD</text>
+            <text x="110" y="112" text-anchor="middle" font-size="11" fill="var(--muted)">Water-Cooled PV Physics (L1)</text>
+            <text x="110" y="130" text-anchor="middle" font-size="10.5" font-weight="650" fill="var(--slate-blue)">Nearly 200,000 Water Bodies</text>
+
+            <line x1="212" y1="82" x2="254" y2="82" stroke="var(--accent)" stroke-width="2.2" class="flow-anim"/>
+            <polygon points="254,77 264,82 254,87" fill="var(--accent)"/>
+
+            <!-- Stage 2 -->
+            <rect x="266" y="14" width="214" height="136" rx="16" fill="var(--svg-box-teal)" stroke="var(--teal)" stroke-width="1.6"/>
+            <text x="373" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="var(--teal)">STAGE 1 · ENVIRONMENTAL (6)</text>
+            <text x="373" y="66" text-anchor="middle" font-size="14" font-weight="750" fill="var(--ink)">Practical Potential (L2)</text>
+            <text x="373" y="88" text-anchor="middle" font-size="11.5" fill="var(--lead)">Winter Ice &amp; Protected Areas</text>
+            <text x="373" y="107" text-anchor="middle" font-size="11.5" fill="var(--lead)">GLEV Dry-Up &amp; Low-Water Area</text>
+            <text x="373" y="128" text-anchor="middle" font-size="10.5" font-weight="650" fill="var(--teal)">+ LLM Ecological Compatibility</text>
+
+            <line x1="480" y1="82" x2="522" y2="82" stroke="var(--coral)" stroke-width="2.2" class="flow-anim"/>
+            <polygon points="522,77 532,82 522,87" fill="var(--coral)"/>
+
+            <!-- Stage 3 -->
+            <rect x="534" y="14" width="222" height="136" rx="16" fill="var(--svg-box-amber)" stroke="var(--coral)" stroke-width="1.6"/>
+            <text x="645" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="var(--coral)">STAGE 2 · TECHNO-ECONOMIC (8)</text>
+            <text x="645" y="66" text-anchor="middle" font-size="14" font-weight="750" fill="var(--ink)">Cost-Viable vs. Economic (L3)</text>
+            <text x="645" y="88" text-anchor="middle" font-size="11.5" fill="var(--lead)">Depth, Cyclone Gusts &amp; Country WACC</text>
+            <text x="645" y="107" text-anchor="middle" font-size="11.5" fill="var(--lead)">Road, Grid &amp; Settlement Reach</text>
+            <text x="645" y="128" text-anchor="middle" font-size="10.5" font-weight="650" fill="var(--coral)">Isolates Onshore Access Gap</text>
+
+            <line x1="756" y1="82" x2="798" y2="82" stroke="var(--accent)" stroke-width="2.2" class="flow-anim"/>
+            <polygon points="798,77 808,82 798,87" fill="var(--accent)"/>
+
+            <!-- Stage 4 -->
+            <rect x="810" y="20" width="162" height="124" rx="16" fill="var(--svg-end-bg)"/>
+            <text x="891" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-end-sub)">2090 STRATEGY</text>
+            <text x="891" y="74" text-anchor="middle" font-size="14" font-weight="750" fill="var(--svg-end-fg)">Tailored Unlocking</text>
+            <text x="891" y="96" text-anchor="middle" font-size="11" fill="var(--svg-end-sub)">≤20 km Reservoir Zone</text>
+            <text x="891" y="115" text-anchor="middle" font-size="11" fill="var(--svg-end-sub)">2.5–3× Network Pace</text>
+            <text x="891" y="132" text-anchor="middle" font-size="10" font-weight="650" fill="var(--svg-end-fg)">Country Archetypes</text>
+          </svg>
+
+          <!-- Chinese SVG Flow -->
+          <svg data-i18n="zh" viewBox="0 0 980 164" role="img" aria-label="全球漂浮式光伏三级潜力评估方法流程图">
+            <title>全球漂浮式光伏三级潜力评估架构</title>
+            <rect x="8" y="20" width="204" height="124" rx="16" fill="var(--svg-box)" stroke="var(--border-strong)" stroke-width="1.5"/>
+            <text x="110" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="var(--slate-blue)">底座层 · 全球湖库物理仿真</text>
+            <text x="110" y="72" text-anchor="middle" font-size="14.5" font-weight="750" fill="var(--ink)">L1 理论潜力核算</text>
+            <text x="110" y="94" text-anchor="middle" font-size="11.5" fill="var(--lead)">HydroLAKES + GeoDAR + GRanD</text>
+            <text x="110" y="113" text-anchor="middle" font-size="11.5" fill="var(--muted)">水面冷却效应与逐月辐照模型</text>
+            <text x="110" y="131" text-anchor="middle" font-size="10.5" font-weight="650" fill="var(--slate-blue)">覆盖全球 179 国近 20 万水体</text>
+
+            <line x1="212" y1="82" x2="254" y2="82" stroke="var(--accent)" stroke-width="2.2" class="flow-anim"/>
+            <polygon points="254,77 264,82 254,87" fill="var(--accent)"/>
+
+            <rect x="266" y="14" width="214" height="136" rx="16" fill="var(--svg-box-teal)" stroke="var(--teal)" stroke-width="1.6"/>
+            <text x="373" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="var(--teal)">第一阶段 · 纳入 6 项环境约束</text>
+            <text x="373" y="67" text-anchor="middle" font-size="14.5" font-weight="750" fill="var(--ink)">L2 实际潜力核算</text>
+            <text x="373" y="89" text-anchor="middle" font-size="11.5" fill="var(--lead)">半年冰封期 · 严格自然保护区</text>
+            <text x="373" y="108" text-anchor="middle" font-size="11.5" fill="var(--lead)">历史干涸与枯水期最低水面保障</text>
+            <text x="373" y="129" text-anchor="middle" font-size="10.5" font-weight="650" fill="var(--teal)">+ 大模型区域生态相容性赋权</text>
+
+            <line x1="480" y1="82" x2="522" y2="82" stroke="var(--coral)" stroke-width="2.2" class="flow-anim"/>
+            <polygon points="522,77 532,82 522,87" fill="var(--coral)"/>
+
+            <rect x="534" y="14" width="222" height="136" rx="16" fill="var(--svg-box-amber)" stroke="var(--coral)" stroke-width="1.6"/>
+            <text x="645" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="var(--coral)">第二阶段 · 纳入 8 项技术经济约束</text>
+            <text x="645" y="67" text-anchor="middle" font-size="14.5" font-weight="750" fill="var(--ink)">成本可行层 vs. L3 经济潜力</text>
+            <text x="645" y="89" text-anchor="middle" font-size="11.5" fill="var(--lead)">锚固水深 · 50年极端阵风 · 国别融资</text>
+            <text x="645" y="108" text-anchor="middle" font-size="11.5" fill="var(--lead)">进场道路 · 输电线路 · 人口中心距离</text>
+            <text x="645" y="129" text-anchor="middle" font-size="10.5" font-weight="650" fill="var(--coral)">精准剥离“陆上接入锁定缺口”</text>
+
+            <line x1="756" y1="82" x2="798" y2="82" stroke="var(--accent)" stroke-width="2.2" class="flow-anim"/>
+            <polygon points="798,77 808,82 798,87" fill="var(--accent)"/>
+
+            <rect x="810" y="20" width="162" height="124" rx="16" fill="var(--svg-end-bg)"/>
+            <text x="891" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-end-sub)">2090 远期规划</text>
+            <text x="891" y="74" text-anchor="middle" font-size="14.5" font-weight="750" fill="var(--svg-end-fg)">差异化破局策略</text>
+            <text x="891" y="96" text-anchor="middle" font-size="11.5" fill="var(--svg-end-sub)">≤20 km 近岸优先圈</text>
+            <text x="891" y="115" text-anchor="middle" font-size="11.5" fill="var(--svg-end-sub)">2.5–3× 黄金扩网速度</text>
+            <text x="891" y="132" text-anchor="middle" font-size="10.5" font-weight="650" fill="var(--svg-end-fg)">三国别瓶颈原型对策</text>
+          </svg>
+
+          <div class="flow-caption">
+            <span>
+              <span data-i18n="en">Order-independent Shapley attribution, continuous connection-cost pricing, 2026 dual-source global transmission snapshots, and verified operating FPV plants corroborate every stage.</span>
+              <span data-i18n="zh">全流程经无序 Shapley 归因、全距离连续并网成本定价、2026 双源全球最新电网快照及实测投运水上光伏电站严格交叉核验。</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Interactive Policy & Infrastructure Explorer -->
+    <section id="interactive" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-num">04</span>
+            <h2 class="section-title">
+              <span data-i18n="en">Interactive Infrastructure &amp; Country Strategy Explorer</span>
+              <span data-i18n="zh">交互式近岸解锁与国别策略沙盒</span>
+            </h2>
+          </div>
+          <p class="section-subtitle">
+            <span data-i18n="en">Test how onshore access distance and national bottleneck profiles reshape deployment priorities</span>
+            <span data-i18n="zh">点选不同陆上接入半径与国家原型，直观查看为什么“20 公里近岸水库连接”是全球最优投资锚点</span>
+          </p>
+        </div>
+
+        <div class="explorer-grid">
+          <!-- Left Interactive Control: Onshore Reach -->
+          <div class="explorer-card">
+            <div>
+              <div class="exp-kicker"><span data-i18n="en">Interactive Lever A · Onshore Connection Reach</span><span data-i18n="zh">交互实验 A · 陆上路网延伸半径</span></div>
+              <h3 class="exp-title">
+                <span data-i18n="en">Where Does Locked Cost-Viable Potential Sit?</span>
+                <span data-i18n="zh">被路网锁死的低成本潜力藏在哪里？</span>
+              </h3>
+              <p class="exp-lead">
+                <span data-i18n="en">Select a joint road, grid and settlement reach radius to inspect marginal clean-energy returns versus wilderness overreach:</span>
+                <span data-i18n="zh">切换道路、电网与城镇联合覆盖半径，对比近岸高回报走廊与远距离荒野扩张的边际收益：</span>
+              </p>
+
+              <div class="reach-buttons" role="group" aria-label="Onshore Reach Distance">
+                <button type="button" class="pill-choice" data-reach="baseline">
+                  <span data-i18n="en">Present Baseline</span><span data-i18n="zh">当前基线</span>
+                </button>
+                <button type="button" class="pill-choice active" data-reach="20km">
+                  <span data-i18n="en">≤ 20 km High-Return Zone ★</span><span data-i18n="zh">≤ 20 km 高回报近岸圈 ★</span>
+                </button>
+                <button type="button" class="pill-choice" data-reach="50km">
+                  <span data-i18n="en">50 km Regional Corridor</span><span data-i18n="zh">50 km 区域走廊</span>
+                </button>
+                <button type="button" class="pill-choice" data-reach="100km">
+                  <span data-i18n="en">100+ km Remote Wilderness</span><span data-i18n="zh">100+ km 偏远荒野</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="meter-box" id="reachMeter">
+              <div class="meter-top">
+                <span class="meter-headline" id="reachHeadline">More than 2× Global Economic Potential</span>
+                <span class="meter-badge" id="reachBadge">Peak Marginal Return</span>
+              </div>
+              <div class="meter-bar-wrap" aria-hidden="true">
+                <div class="meter-bar-base" id="reachBarBase" style="width: 25.4%"></div>
+                <div class="meter-bar-gain" id="reachBarGain" style="width: 28.8%"></div>
+              </div>
+              <p class="meter-insight" id="reachInsight">
+                Extending last-mile feeder roads and grid links to 20 km unlocks nearly two-fifths of all stranded cost-viable supply—including over four-fifths in the United States and over nine-tenths in India—while keeping generation competitive below 100 USD/MWh even after internalizing connection costs.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Interactive Control: National Archetypes -->
+          <div class="explorer-card">
+            <div>
+              <div class="exp-kicker"><span data-i18n="en">Interactive Lever B · National Bottleneck Typology</span><span data-i18n="zh">交互实验 B · 国别瓶颈原型与精准施策</span></div>
+              <h3 class="exp-title">
+                <span data-i18n="en">Tailoring Strategy to Country Bottlenecks</span>
+                <span data-i18n="zh">告别“一刀切”补贴：按国别短板定制路线</span>
+              </h3>
+              <p class="exp-lead">
+                <span data-i18n="en">Click an archetype to see its dominant barrier and highest-leverage policy action:</span>
+                <span data-i18n="zh">点击不同国家原型，查看其主导卡点与最具杠杆效应的政策抓手：</span>
+              </p>
+
+              <div class="archetype-buttons" role="group" aria-label="National Archetypes">
+                <button type="button" class="pill-choice active" data-arch="market">
+                  <span data-i18n="en">Market-Ready Hubs</span><span data-i18n="zh">即插即用枢纽型</span>
+                </button>
+                <button type="button" class="pill-choice" data-arch="corridor">
+                  <span data-i18n="en">Corridor Builders</span><span data-i18n="zh">跨区扩网解锁型</span>
+                </button>
+                <button type="button" class="pill-choice" data-arch="africa">
+                  <span data-i18n="en">Electrification Frontlines</span><span data-i18n="zh">欠发达电力普惠型</span>
+                </button>
+                <button type="button" class="pill-choice" data-arch="site">
+                  <span data-i18n="en">Site &amp; Climate Constrained</span><span data-i18n="zh">气候与场址受限型</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="archetype-panel" id="archPanel">
+              <div class="arch-countries" id="archCountries">United States · India · Brazil · South Africa · Türkiye</div>
+              <div class="arch-bottleneck" id="archBottleneck">Abundant connected reservoirs + short feeder-road gaps</div>
+              <p class="arch-action" id="archAction">
+                Streamline water-surface permitting, hybridize floating arrays directly with existing hydropower switchyards, and finance short ≤20 km feeder roads to mobilize utility-scale clean power immediately without waiting for hardware subsidies.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. High-Resolution Gallery of Main Figs 1–5 -->
+    <section id="figures" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-num">05</span>
+            <h2 class="section-title">
+              <span data-i18n="en">Main Figures Showcase (Figs. 1–5)</span>
+              <span data-i18n="zh">论文五张核心主图高清图廊</span>
+            </h2>
+          </div>
+          <p class="section-subtitle">
+            <span data-i18n="en">Click any figure to inspect in full 2800px resolution</span>
+            <span data-i18n="zh">点击任意主图即可打开 2800px 超清全屏灯箱检视细节</span>
+          </p>
+        </div>
+
+        <div class="gallery-stack">
+          <!-- Fig 1 (Full Width Hero Figure) -->
+          <article class="fig-card">
+            <div class="fig-media" data-lightbox="assets/figures/fig1.png" data-caption-en="Fig. 1 | Global floating photovoltaic potential across theoretical (L1), practical (L2) and economic (L3) levels." data-caption-zh="图 1 | 全球漂浮式光伏在理论（L1）、实际（L2）与经济（L3）三个层级的空间格局与纬度演进。">
+              <picture>
+                <source srcset="assets/figures/fig1.webp" type="image/webp">
+                <img src="assets/figures/fig1.png" width="2800" height="2831" alt="Figure 1: Global floating photovoltaic potential across theoretical, practical and economic levels" loading="lazy">
+              </picture>
+              <span class="zoom-pill"><span data-i18n="en">Click to zoom 2800px</span><span data-i18n="zh">点击放大超清原图</span></span>
+            </div>
+            <div class="fig-body">
+              <div class="fig-kicker-row">
+                <span class="fig-kicker"><span data-i18n="en">Figure 1 · Global Three-Level Landscape</span><span data-i18n="zh">图 1 · 全球三级潜力格局</span></span>
+                <a class="fig-raw-link" href="assets/figures/fig1.png" target="_blank" rel="noopener noreferrer"><span data-i18n="en">Open Full PNG &nearr;</span><span data-i18n="zh">打开高清 PNG &nearr;</span></a>
+              </div>
+              <h3 class="fig-title">
+                <span data-i18n="en">From Boreal Paper Giants to Mid-Latitude Infrastructure Hubs</span>
+                <span data-i18n="zh">从高纬纸面资源大国到中纬度基建枢纽的空间大转移</span>
+              </h3>
+              <p class="fig-desc">
+                <span data-i18n="en">Accounting for environmental and techno-economic constraints shifts the centre of gravity dramatically southward: high-latitude lake belts give way to infrastructure-dense corridors in the eastern United States, eastern China and India, concentrating half of global deployable supply into fewer than 200 water bodies.</span>
+                <span data-i18n="zh">考量环境与技术经济双重约束后，全球开发重心从加拿大、俄罗斯等高寒湖带大幅南迁至美东、中国东部与印度等基建密集带；不到 200 座中纬度枢纽水体即可支撑全球过半经济可开发潜力。</span>
+              </p>
+            </div>
+          </article>
+
+          <!-- Figs 2 & 3 Two-Column Pair -->
+          <div class="fig-two-col">
+            <article class="fig-card">
+              <div class="fig-media" data-lightbox="assets/figures/fig2.png" data-caption-en="Fig. 2 | Environmental and techno-economic constraints driving two-stage potential reduction across 14 factors." data-caption-zh="图 2 | 驱动两阶段潜力逐级缩减的 6 项环境约束与 8 项技术经济约束归因。">
+                <picture>
+                  <source srcset="assets/figures/fig2.webp" type="image/webp">
+                  <img src="assets/figures/fig2.png" width="2800" height="3244" alt="Figure 2: Environmental and techno-economic constraints driving two-stage potential reduction" loading="lazy">
+                </picture>
+                <span class="zoom-pill"><span data-i18n="en">Click to zoom</span><span data-i18n="zh">点击放大</span></span>
+              </div>
+              <div class="fig-body">
+                <div class="fig-kicker-row">
+                  <span class="fig-kicker"><span data-i18n="en">Figure 2 · Two-Stage Attribution</span><span data-i18n="zh">图 2 · 十四因子逐级缩减归因</span></span>
+                  <a class="fig-raw-link" href="assets/figures/fig2.png" target="_blank" rel="noopener noreferrer">PNG &nearr;</a>
+                </div>
+                <h3 class="fig-title">
+                  <span data-i18n="en">Winter Ice and Missing Onshore Connections Dominate Global Contraction</span>
+                  <span data-i18n="zh">北方漫长冰期与陆上路网缺失主导全球潜力缩减</span>
+                </h3>
+                <p class="fig-desc">
+                  <span data-i18n="en">Across 14 constraints, prolonged northern ice leads natural losses while missing roads, power grids and nearby towns far outweigh plant generation cost on every continent—often acting as compound barriers that require coordinated road-and-grid co-investment.</span>
+                  <span data-i18n="zh">在全部 14 项约束因子中，环境端以超半年结冰期居首，技术经济端在所有大洲均以进场道路与输电网缺失为头号瓶颈，其制约效应远超电站自身造价。</span>
+                </p>
+              </div>
+            </article>
+
+            <article class="fig-card">
+              <div class="fig-media" data-lightbox="assets/figures/fig3.png" data-caption-en="Fig. 3 | Cost-viable potential locked by onshore access and high-return ≤20 km near-shore unlocking." data-caption-zh="图 3 | 被陆上接入距离锁定的低成本潜力空间分布与 20 公里高回报近岸解锁曲线。">
+                <picture>
+                  <source srcset="assets/figures/fig3.webp" type="image/webp">
+                  <img src="assets/figures/fig3.png" width="2800" height="2724" alt="Figure 3: Cost-viable potential locked by onshore access and near-shore unlocking" loading="lazy">
+                </picture>
+                <span class="zoom-pill"><span data-i18n="en">Click to zoom</span><span data-i18n="zh">点击放大</span></span>
+              </div>
+              <div class="fig-body">
+                <div class="fig-kicker-row">
+                  <span class="fig-kicker"><span data-i18n="en">Figure 3 · Near-Shore Unlocking</span><span data-i18n="zh">图 3 · 接入锁定与近岸解锁</span></span>
+                  <a class="fig-raw-link" href="assets/figures/fig3.png" target="_blank" rel="noopener noreferrer">PNG &nearr;</a>
+                </div>
+                <h3 class="fig-title">
+                  <span data-i18n="en">The ≤20 km High-Return Unlocking Zone Around Existing Networks</span>
+                  <span data-i18n="zh">紧邻现有路网 20 公里的高回报解锁黄金带</span>
+                </h3>
+                <p class="fig-desc">
+                  <span data-i18n="en">Vast cost-competitive waters sit just beyond current infrastructure thresholds. Extending reach within 20 km more than doubles global economic potential, whereas pushing 500 km into remote wilderness yields diminishing returns without closing cross-national inequality.</span>
+                  <span data-i18n="zh">大量满足水深、抗风与低度电成本的优质水体就簇拥在现有路网外缘：打通 20 公里近岸圈即可使全球经济潜力翻倍以上，而盲目向百公里外荒野延伸既不经济也无法消除跨国不均。</span>
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Figs 4 & 5 Two-Column Pair -->
+          <div class="fig-two-col">
+            <article class="fig-card">
+              <div class="fig-media" data-lightbox="assets/figures/fig4.png" data-caption-en="Fig. 4 | Structural lake-to-reservoir host reversal across potential levels and continents." data-caption-zh="图 4 | 从天然湖泊到人工水库的主力载体结构性逆转机制。">
+                <picture>
+                  <source srcset="assets/figures/fig4.webp" type="image/webp">
+                  <img src="assets/figures/fig4.png" width="2800" height="3252" alt="Figure 4: Lake-to-reservoir host reversal across potential levels" loading="lazy">
+                </picture>
+                <span class="zoom-pill"><span data-i18n="en">Click to zoom</span><span data-i18n="zh">点击放大</span></span>
+              </div>
+              <div class="fig-body">
+                <div class="fig-kicker-row">
+                  <span class="fig-kicker"><span data-i18n="en">Figure 4 · Host Reversal</span><span data-i18n="zh">图 4 · 湖库主客逆转</span></span>
+                  <a class="fig-raw-link" href="assets/figures/fig4.png" target="_blank" rel="noopener noreferrer">PNG &nearr;</a>
+                </div>
+                <h3 class="fig-title">
+                  <span data-i18n="en">Why Existing Reservoirs Anchor Terawatt-Scale Deployment</span>
+                  <span data-i18n="zh">为什么已建人工水库注定成为全球开发主力？</span>
+                </h3>
+                <p class="fig-desc">
+                  <span data-i18n="en">Natural lakes dominate theoretical area but lose nearly all supply to boreal ice and remote isolation. Dam construction naturally collocates roads and power lines, giving reservoirs a more-than-sixfold retention advantage and sparing fragile natural lake ecosystems.</span>
+                  <span data-i18n="zh">天然湖泊虽占理论大头，却在寒带冰期与偏远无网双重作用下折损殆尽；大坝建设天然伴生进场道路与水电并网线，令水库留存率高出湖泊六倍以上，免去侵占脆弱天然湖泊的生态风险。</span>
+                </p>
+              </div>
+            </article>
+
+            <article class="fig-card">
+              <div class="fig-media" data-lightbox="assets/figures/fig5.png" data-caption-en="Fig. 5 | Multi-scenario trajectories through 2090, national bottleneck archetypes and optimal 2.5–3× network expansion pace." data-caption-zh="图 5 | 2090 多情景演化轨迹、国别瓶颈分型与 2.5–3 倍高收益扩网窗口。">
+                <picture>
+                  <source srcset="assets/figures/fig5.webp" type="image/webp">
+                  <img src="assets/figures/fig5.png" width="2800" height="3428" alt="Figure 5: Future trajectories and high-return network expansion through 2090" loading="lazy">
+                </picture>
+                <span class="zoom-pill"><span data-i18n="en">Click to zoom</span><span data-i18n="zh">点击放大</span></span>
+              </div>
+              <div class="fig-body">
+                <div class="fig-kicker-row">
+                  <span class="fig-kicker"><span data-i18n="en">Figure 5 · 2090 Pathways</span><span data-i18n="zh">图 5 · 2090 远期路径</span></span>
+                  <a class="fig-raw-link" href="assets/figures/fig5.png" target="_blank" rel="noopener noreferrer">PNG &nearr;</a>
+                </div>
+                <h3 class="fig-title">
+                  <span data-i18n="en">Warming &amp; Cheaper Modules Need 2.5–3× Network Expansion</span>
+                  <span data-i18n="zh">唯有协同扩网方能兑现未来升温融冰与组件降本红利</span>
+                </h3>
+                <p class="fig-desc">
+                  <span data-i18n="en">Across 288 climate-socioeconomic trajectories to 2090, shorter ice cover and falling PV prices dramatically expand cost-viable supply—yet static grids trap most of that dividend. Accelerating onshore network buildout to 2.5–3× historical pace captures nearly four-fifths of maximum gains at 30% of the effort.</span>
+                  <span data-i18n="zh">288 组气候与社会经济耦合推演表明：若路网维持静态，气候变暖与组件降本只会把更多潜力堆积在“有成本优势却接不上网”的夹层；以历史 2.5–3 倍的黄金节奏扩网，仅用三成投入即可捕获近八成远期增量。</span>
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Open Science & BibTeX Citation -->
+    <section id="cite" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-num">06</span>
+            <h2 class="section-title">
+              <span data-i18n="en">Open Science, Code &amp; Citation</span>
+              <span data-i18n="zh">开源代码、可复现档案与学术引用</span>
+            </h2>
+          </div>
+          <p class="section-subtitle">
+            <span data-i18n="en">Transparent offline reconstruction scripts, LLM evidence bounds, and upstream data attribution</span>
+            <span data-i18n="zh">公开离线复现脚本、大模型语境赋权证据档案与上游多源遥感数据溯源清单</span>
+          </p>
+        </div>
+
+        <div class="cite-grid">
+          <div class="resource-card">
+            <div class="exp-kicker"><span data-i18n="en">Reproducible Research Assets</span><span data-i18n="zh">开源科学与复现入口</span></div>
+            <h3 class="exp-title">
+              <span data-i18n="en">Code, Evidence Bounds &amp; Data Provenance</span>
+              <span data-i18n="zh">代码仓库、证据边界与数据溯源</span>
+            </h3>
+            <div class="res-list">
+              <a class="res-item" href="https://github.com/YonganZhang/global-fpv-evidence-bounds" target="_blank" rel="noopener noreferrer">
+                <div>
+                  <div class="res-name"><span data-i18n="en">GitHub Open-Source Repository</span><span data-i18n="zh">GitHub 开源主仓库</span></div>
+                  <div class="res-sub"><span data-i18n="en">MIT-licensed three-level assessment kernel, attribution &amp; offline verification scripts.</span><span data-i18n="zh">MIT 许可协议开源：三级潜力计算核、Shapley 归因与离线复现验证脚本。</span></div>
+                </div>
+                <span class="res-arrow">&nearr;</span>
+              </a>
+
+              <a class="res-item" href="https://github.com/YonganZhang/global-fpv-evidence-bounds/releases/tag/v1.1.0-llm-v124-v125" target="_blank" rel="noopener noreferrer">
+                <div>
+                  <div class="res-name"><span data-i18n="en">LLM Contextual Assessment Archive</span><span data-i18n="zh">大模型语境赋权公开证据包</span></div>
+                  <div class="res-sub"><span data-i18n="en">Full prompts, accepted responses across 471 country-waterbody groups, and ablation bounds.</span><span data-i18n="zh">完整公开提示词协议、471 个国别—水体组评估记录与全权重梯度消融对照。</span></div>
+                </div>
+                <span class="res-arrow">&nearr;</span>
+              </a>
+
+              <a class="res-item" href="#videos">
+                <div>
+                  <div class="res-name"><span data-i18n="en">Dual 1080p Research Briefing Films</span><span data-i18n="zh">双集 1080p 高清科研导读短片</span></div>
+                  <div class="res-sub"><span data-i18n="en">Part 1 (Background &amp; Framing, 03:36) + Part 2 (Four-Port Core Results, 06:32) with WebVTT subtitles.</span><span data-i18n="zh">上篇《背景与破局逻辑》与下篇《四端核心结果精讲》，支持内嵌字幕与高清直下。</span></div>
+                </div>
+                <span class="res-arrow">&uarr;</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="bibtex-card">
+            <div class="bibtex-head">
+              <div>
+                <div class="exp-kicker">BibTeX</div>
+                <h3 class="exp-title" style="margin:0"><span data-i18n="en">Cite This Study</span><span data-i18n="zh">引用本研究</span></h3>
+              </div>
+              <button type="button" class="copy-btn" id="copyBibBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span id="copyBibLabel" data-i18n="en">Copy BibTeX</span>
+                <span id="copyBibLabelZh" data-i18n="zh">一键复制 BibTeX</span>
+              </button>
+            </div>
+            <pre class="bibtex-pre" id="bibtexBlock">@article{zhang2026globalfpv,
+  title   = {Three-level potential assessment of global floating
+             photovoltaics: potential-reduction mechanisms and
+             spatiotemporal patterns},
+  author  = {Zhang, Yongan and Guo, Zhiling and Li, Xiaoyuan and
+             Dong, Kechuan and Chen, Yuntian and Zeng, Zhenzhong
+             and Yan, Jinyue},
+  journal = {Manuscript submitted for publication},
+  year    = {2026},
+  url     = {https://github.com/YonganZhang/global-fpv-evidence-bounds}
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Academic Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Global Three-Level Floating Photovoltaic Potential Showcase</strong><br>
+        <span data-i18n="en">State Key Laboratory of Climate Resilience for Coastal Cities &amp; International Centre of Urban Energy Nexus, The Hong Kong Polytechnic University · Eastern Institute of Technology, Ningbo · Southern University of Science and Technology.</span>
+        <span data-i18n="zh">香港理工大学海岸城市气候韧性全国重点实验室 &amp; 城市能源纽带国际中心 · 宁波东方理工大学 · 南方科技大学。</span>
+      </div>
+      <div>
+        <span data-i18n="en">Correspondence:</span><span data-i18n="zh">通讯联系：</span>
+        <a href="mailto:zhiling.guo@polyu.edu.hk" style="text-decoration:underline">zhiling.guo@polyu.edu.hk</a> ·
+        <a href="mailto:ychen@eitech.edu.cn" style="text-decoration:underline">ychen@eitech.edu.cn</a> ·
+        <a href="mailto:j-jerry.yan@polyu.edu.hk" style="text-decoration:underline">j-jerry.yan@polyu.edu.hk</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible Full-Resolution Figure Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="High-resolution figure viewer">
+    <div class="lightbox-bar">
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+      <div class="lightbox-actions">
+        <a class="lb-btn" id="lightboxRaw" href="#" target="_blank" rel="noopener noreferrer">Open 2800px PNG &nearr;</a>
+        <button type="button" class="lb-btn" id="lightboxClose" aria-label="Close viewer">Close &times;</button>
+      </div>
+    </div>
+    <div class="lightbox-img-wrap">
+      <img id="lightboxImg" src="" alt="Expanded figure view">
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+
+      /* 1. Theme Toggle (Light / Dark) */
+      var themeBtn = document.getElementById('themeToggle');
+      var iconSun = document.getElementById('iconSun');
+      var iconMoon = document.getElementById('iconMoon');
+
+      function syncThemeIcons() {
+        var isDark = root.getAttribute('data-theme') === 'dark';
+        iconSun.style.display = isDark ? 'block' : 'none';
+        iconMoon.style.display = isDark ? 'none' : 'block';
+      }
+      syncThemeIcons();
+
+      themeBtn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('fpv-theme', next); } catch (e) {}
+        syncThemeIcons();
+      });
+
+      /* 2. Language Switcher (EN / ZH) */
+      var langBtns = document.querySelectorAll('[data-set-lang]');
+      var currentReach = '20km';
+      var currentArch = 'market';
+
+      function syncLangUI() {
+        var lang = root.getAttribute('data-lang') || 'en';
+        langBtns.forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-set-lang') === lang);
+        });
+        renderReach(currentReach);
+        renderArch(currentArch);
+      }
+
+      langBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var lang = btn.getAttribute('data-set-lang');
+          root.setAttribute('data-lang', lang);
+          root.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+          try { localStorage.setItem('fpv-lang', lang); } catch (e) {}
+          syncLangUI();
+        });
+      });
+
+      /* 3. Dual 1080p Episode Tabs & Chapter Seeking */
+      var epTabs = document.querySelectorAll('.ep-tab');
+      var pane1 = document.getElementById('pane-part1');
+      var pane2 = document.getElementById('pane-part2');
+      var vid1 = document.getElementById('video-part1');
+      var vid2 = document.getElementById('video-part2');
+
+      epTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var ep = tab.getAttribute('data-ep');
+          epTabs.forEach(function (t) {
+            var active = t === tab;
+            t.classList.toggle('active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          if (ep === 'part1') {
+            if (vid2 && !vid2.paused) vid2.pause();
+            pane1.classList.add('active');
+            pane2.classList.remove('active');
+          } else {
+            if (vid1 && !vid1.paused) vid1.pause();
+            pane2.classList.add('active');
+            pane1.classList.remove('active');
+          }
+        });
+      });
+
+      document.querySelectorAll('.chap-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var vid = document.getElementById(btn.getAttribute('data-video'));
+          var sec = parseFloat(btn.getAttribute('data-seek')) || 0;
+          if (vid) {
+            vid.currentTime = sec;
+            var p = vid.play();
+            if (p && typeof p.catch === 'function') p.catch(function () {});
+          }
+        });
+      });
+
+      /* 4. Interactive Policy Explorer Data */
+      var REACH_DATA = {
+        baseline: {
+          baseW: '25.4%',
+          gainW: '0%',
+          en: {
+            headline: 'Present Economic Baseline (1×)',
+            badge: '74.6% Cost-Viable Locked',
+            insight: 'Under strict baseline proximity rules, nearly three-quarters of cost-viable floating solar potential remains stranded behind missing last-mile roads, power lines or settlement links—even though generation cost already beats 100 USD/MWh.'
+          },
+          zh: {
+            headline: '当前经济可开发基线（1×）',
+            badge: '约四分之三低成本潜力被锁死',
+            insight: '在现行道路、电网与城镇距离基线下，全球近四分之三本身满足水深、抗风且度电成本低于 100 美元/兆瓦时的优质水体因缺乏陆上连接而无法落地。'
+          }
+        },
+        '20km': {
+          baseW: '25.4%',
+          gainW: '28.8%',
+          en: {
+            headline: 'More than 2× Global Economic Potential',
+            badge: 'Peak Marginal Return ★',
+            insight: 'Extending last-mile feeder roads and grid links to 20 km unlocks nearly two-fifths of all stranded cost-viable supply—including over four-fifths in the United States and over nine-tenths in India—while keeping generation competitive even after internalizing connection costs.'
+          },
+          zh: {
+            headline: '全球经济可开发潜力直接翻倍以上',
+            badge: '边际投资回报最高 ★',
+            insight: '仅需将最后一公里进场道路与并网线延伸至 20 公里，即可解锁全球近四成被困低成本潜力（印度解锁超九成、美国超八成），且计入修路架线成本后绝大部分电量仍具强经济竞争力。'
+          }
+        },
+        '50km': {
+          baseW: '25.4%',
+          gainW: '46.6%',
+          en: {
+            headline: 'Regional Corridor Expansion (~2.8× Baseline)',
+            badge: 'Moderate Corridor Return',
+            insight: 'Reaching 50 km captures additional regional reservoir clusters in China, Brazil and southern Canada, requiring coordinated inter-regional transmission planning alongside multi-purpose dam corridors.'
+          },
+          zh: {
+            headline: '区域走廊拓展（约达基线 2.8 倍）',
+            badge: '需跨区电网与道路协同规划',
+            insight: '延伸至 50 公里可进一步激活中国西部/中部、巴西与加拿大南部等区域水库群，但单靠短支线已不足够，需纳入跨区域输电通道与水利交通协同建设。'
+          }
+        },
+        '100km': {
+          baseW: '25.4%',
+          gainW: '68.0%',
+          en: {
+            headline: 'Remote Wilderness Overreach',
+            badge: 'Diminishing Returns & Flat Gini',
+            insight: 'Pushing lines 100–500 km into remote basins in northern Canada, Australia or Bolivia incurs steep transmission penalties and barely alters cross-national Gini inequality—proving capital should focus on ≤20 km reservoir hubs and access-poor grids instead.'
+          },
+          zh: {
+            headline: '百公里外偏远荒野扩张（边际收益骤降）',
+            badge: '造价高昂且无法消除跨国不均',
+            insight: '向百公里乃至五百公里外荒野湖区铺设专线的边际效益急剧衰减，且几乎无法改善全球跨国基尼不平等；气候资金应聚焦 20 公里近岸水库圈与缺电发展中国家电网现代化。'
+          }
+        }
+      };
+
+      var ARCH_DATA = {
+        market: {
+          en: {
+            countries: 'United States · India · Brazil · South Africa · Türkiye',
+            bottleneck: 'Abundant accessible reservoirs + short feeder-road gaps',
+            action: 'Streamline water-surface permitting, hybridize floating arrays directly with existing hydropower switchyards, and finance short ≤20 km feeder roads to mobilize utility-scale clean power immediately.'
+          },
+          zh: {
+            countries: '美国 · 印度 · 巴西 · 南非 · 土耳其',
+            bottleneck: '已通网水库储量丰厚 + 仅差短途进场支线道路',
+            action: '加快水域使用审批，直接依托现有水电站开关站开展“水光互补”并网，并优先补齐 20 公里以内的短途进场支线道路，无需依赖高额组件补贴即可快速规模化放量。'
+          }
+        },
+        corridor: {
+          en: {
+            countries: 'China · Australia · Canada',
+            bottleneck: 'Large cost-viable water pools locked behind compound road-and-grid distances',
+            action: 'Pair reservoir solar planning with coordinated dam-access roads and inter-regional transmission corridors near southern and eastern load centres rather than isolated plant subsidies.'
+          },
+          zh: {
+            countries: '中国 · 澳大利亚 · 加拿大',
+            bottleneck: '低成本可用水面庞大，但受道路与电网复合距离双重锁定',
+            action: '单修路或单降组件价格均难以破局，需将水上光伏纳入流域大坝交通网与跨区域特高压/骨干输电走廊协同规划，重点投向靠近负荷中心的近岸通道。'
+          }
+        },
+        africa: {
+          en: {
+            countries: 'Sub-Saharan Africa (Uganda · Mozambique · Sudan & Regional Pools)',
+            bottleneck: 'High national demand share achievable on reservoirs, held back by rural grid & WACC barriers',
+            action: 'Bundle reservoir floating solar with multilateral concessional finance, last-mile rural roads and regional power pools—meeting a substantial share of national electricity demand while curbing reservoir evaporation.'
+          },
+          zh: {
+            countries: '撒哈拉以南非洲（乌干达 · 莫桑比克 · 苏丹等）',
+            bottleneck: '水库经济潜力可满足可观比例的国家用电需求，但受困于农村路网与高融资成本',
+            action: '依托多边气候基金提供低息优惠融资，将水库光伏与农村道路、区域电力池捆绑投资，在实现清洁电力普惠的同时收获干旱区水库遮荫减蒸发的双重红利。'
+          }
+        },
+        site: {
+          en: {
+            countries: 'High-Latitude & Site-Limited Basins (Russia · Argentina)',
+            bottleneck: 'Constrained upstream by winter ice, mooring depth (>50 m) or wind/cost limits before grids matter',
+            action: 'Avoid misallocating grid-expansion subsidies toward waters that fail physical site or LCOE thresholds; focus instead on selective low-depth southern reservoirs and cold-resilient float R&D.'
+          },
+          zh: {
+            countries: '高纬冰封与场址受限国（俄罗斯 · 阿根廷等）',
+            bottleneck: '在触及电网限制前，已先在冰封期、超 50 米锚固水深、强风或度电成本关口受阻',
+            action: '避免盲目投入电网扩建补贴去连接物理或经济不可行的水体；应精准聚焦南部浅水低风速水库，并推进耐寒抗冰浮体与深水低成本锚固技术研发。'
+          }
+        }
+      };
+
+      function renderReach(key) {
+        currentReach = key;
+        var lang = root.getAttribute('data-lang') || 'en';
+        var item = REACH_DATA[key];
+        var copy = item[lang] || item.en;
+        document.getElementById('reachHeadline').textContent = copy.headline;
+        document.getElementById('reachBadge').textContent = copy.badge;
+        document.getElementById('reachInsight').textContent = copy.insight;
+        document.getElementById('reachBarBase').style.width = item.baseW;
+        document.getElementById('reachBarGain').style.width = item.gainW;
+      }
+
+      function renderArch(key) {
+        currentArch = key;
+        var lang = root.getAttribute('data-lang') || 'en';
+        var item = ARCH_DATA[key];
+        var copy = item[lang] || item.en;
+        document.getElementById('archCountries').textContent = copy.countries;
+        document.getElementById('archBottleneck').textContent = copy.bottleneck;
+        document.getElementById('archAction').textContent = copy.action;
+      }
+
+      document.querySelectorAll('[data-reach]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('[data-reach]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          renderReach(btn.getAttribute('data-reach'));
+        });
+      });
+
+      document.querySelectorAll('[data-arch]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('[data-arch]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          renderArch(btn.getAttribute('data-arch'));
+        });
+      });
+
+      syncLangUI();
+
+      /* 5. High-Resolution Figure Lightbox */
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbCap = document.getElementById('lightboxCaption');
+      var lbRaw = document.getElementById('lightboxRaw');
+      var lbClose = document.getElementById('lightboxClose');
+
+      document.querySelectorAll('[data-lightbox]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          var src = el.getAttribute('data-lightbox');
+          var lang = root.getAttribute('data-lang') || 'en';
+          var cap = el.getAttribute(lang === 'zh' ? 'data-caption-zh' : 'data-caption-en') || '';
+          lbImg.src = src;
+          lbRaw.href = src;
+          lbCap.textContent = cap;
+          lb.classList.add('open');
+        });
+      });
+
+      function closeLightbox() {
+        lb.classList.remove('open');
+        lbImg.src = '';
+      }
+
+      lbClose.addEventListener('click', closeLightbox);
+      lb.addEventListener('click', function (e) {
+        if (e.target === lb) closeLightbox();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && lb.classList.contains('open')) closeLightbox();
+      });
+
+      /* 6. One-Click BibTeX Copy Button */
+      var copyBtn = document.getElementById('copyBibBtn');
+      var bibText = document.getElementById('bibtexBlock').textContent;
+      var labelEn = document.getElementById('copyBibLabel');
+      var labelZh = document.getElementById('copyBibLabelZh');
+
+      copyBtn.addEventListener('click', function () {
+        function markCopied() {
+          copyBtn.classList.add('copied');
+          labelEn.textContent = 'Copied to Clipboard ✓';
+          labelZh.textContent = '已复制到剪贴板 ✓';
+          setTimeout(function () {
+            copyBtn.classList.remove('copied');
+            labelEn.textContent = 'Copy BibTeX';
+            labelZh.textContent = '一键复制 BibTeX';
+          }, 2200);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(bibText).then(markCopied).catch(function () {
+            fallbackCopy(bibText, markCopied);
+          });
+        } else {
+          fallbackCopy(bibText, markCopied);
+        }
+      });
+
+      function fallbackCopy(text, cb) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); cb(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    })();
+  </script>
+</body>
+</html>
