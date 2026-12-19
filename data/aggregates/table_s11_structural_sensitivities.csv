@@ -1,0 +1,21 @@
+panel,configuration,metric_group,lower_l25_twh,lower_l3_twh,access_locked_or_unlock_pct,lower_res_pct,lower_shapley_access_cost_ratio,upper_l3_twh,upper_res_pct,upper_shapley_access_cost_ratio,notes
+a_economic,"Baseline (900 USD/kW, 2% O&M, national WACC)",economic_sweep,2586.9,658.1,74.6,75.0,11.08,1495.3,79.5,7.04,Current reference baseline
+a_economic,CAPEX 600 USD/kW,economic_sweep,2891.7,737.5,74.5,70.8,367.36,1617.6,76.9,267.4,8-factor Shapley access/cost ratio
+a_economic,CAPEX 1200 USD/kW,economic_sweep,1470.5,416.5,71.7,81.7,2.3,973.9,84.3,1.23,Access exceeds cost at both endpoints
+a_economic,CAPEX 1500 USD/kW,economic_sweep,401.7,55.9,86.1,74.4,1.03,125.3,77.1,0.54,Parity at lower; cost exceeds access at upper
+a_economic,Annual O&M 1%,economic_sweep,2689.2,688.4,74.4,73.4,,1538.6,78.7,,Annual O&M share of CAPEX
+a_economic,Annual O&M 3%,economic_sweep,2377.2,621.6,73.9,76.2,,1417.1,80.1,,Annual O&M share of CAPEX
+a_economic,Uniform WACC 4%,economic_sweep,2820.1,727.4,74.2,71.6,,1604.6,77.3,,Global uniform financing rate
+a_economic,Uniform WACC 8%,economic_sweep,2368.1,631.0,73.4,75.9,,1428.4,80.2,,Global uniform financing rate
+a_economic,Uniform WACC 12%,economic_sweep,1274.1,285.8,77.6,79.9,,783.1,84.2,,Global uniform financing rate
+b_grid_20km,2016 OSM grid (with hydropower assumption),grid_20km_unlock,,658.1,38.7,75.0,,1495.3,79.5,,Lower 20km unlock=746.3 TWh (38.7%); Upper 20km unlock=209.4 TWh (13.7%)
+b_grid_20km,2026 GridGrapher (with hydropower assumption),grid_20km_unlock,,759.8,50.6,69.8,,1828.8,74.9,,Lower 20km unlock=924.4 TWh (50.6%); Upper 20km unlock=276.4 TWh (23.2%)
+b_grid_20km,2026 GMWID (with hydropower assumption),grid_20km_unlock,,769.2,51.8,69.1,,1860.2,74.6,,Lower 20km unlock=941.1 TWh (51.8%); Upper 20km unlock=288.2 TWh (24.8%)
+b_hydro_removal,2016 OSM grid (without hydropower assumption),hydro_removal,,622.7,34.1,73.6,,1388.4,77.9,,"Lower delta=-5.4%, 20km unlock=669.7 TWh (34.1%); Upper delta=-7.1%"
+b_hydro_removal,2026 GMWID grid (without hydropower assumption),hydro_removal,,769.2,50.9,69.1,,1849.8,74.5,,"Lower delta=0.0%, 20km unlock=924.7 TWh (50.9%); Upper delta=-0.6%"
+b_gap_decomp,Lenient road distance alone,gap_decomposition,,1243.7,,,,,,,+585.6 TWh = 70.0% of 837.2 TWh lower-to-upper gap
+b_gap_decomp,Lenient grid distance alone,gap_decomposition,,667.6,,,,,,,+9.5 TWh = 1.1% of gap
+b_gap_decomp,Lenient road + grid combined,gap_decomposition,,1268.9,,,,,,,+610.8 TWh = 73.0% of gap
+b_gap_decomp,Incomplete persistence & depth retained alone,gap_decomposition,,766.9,,,,,,,+108.9 TWh = 13.0% of gap
+d_multirate_2090,Baseline pace (1x),multirate_scaling,,,,,,,,,"Conservative=59.4 (+7.5%), Primary=234.8 (+29.6%; anchored 228.4), Upper=646.6 (+81.6%) TWh above 792.3 TWh static L3"
+d_multirate_2090,Doubled pace (2x),multirate_scaling,,,,,,,,,"Conservative=92.6 (+11.7%), Primary=345.0 (+43.5%), Upper=819.4 (+103.4%) TWh above 792.3 TWh static L3"

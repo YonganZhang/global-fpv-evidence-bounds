@@ -1,0 +1,101 @@
+{
+  "selection_counts": {
+    "gem_2026_02_geolocated_solar": 81250,
+    "gem_in_inventory_polygons": 64,
+    "gem_explicit_fpv": 7,
+    "osm_fpv_candidates": 123,
+    "documented_candidate_hosts": 29,
+    "strict_polygon_verified_hosts": 18,
+    "expanded_hosts": 22
+  },
+  "global_inventory_tests": {
+    "reservoir_share_strict": {
+      "k": 16,
+      "n": 18,
+      "pct": 88.9,
+      "wilson_95_ci_pct": [
+        67.2,
+        96.9
+      ],
+      "background_pct": 10.5,
+      "fold": 8.5,
+      "fisher_p_two_sided": 2.6e-14
+    },
+    "corridor_20km_road_25km_grid_strict": {
+      "k": 16,
+      "n": 18,
+      "pct": 88.9,
+      "background_pct": 24.7,
+      "fold": 3.6,
+      "fisher_p_two_sided": 1.7e-08
+    },
+    "road_10km_conservative_strict": {
+      "k": 13,
+      "n": 18,
+      "pct": 72.2
+    },
+    "joint_reservoir_and_corridor_strict": {
+      "k": 14,
+      "n": 18,
+      "pct": 77.8
+    },
+    "l3_eligible_lower_global": {
+      "k": 4,
+      "n": 18,
+      "pct": 22.2,
+      "background_pct": 3.31,
+      "fold": 6.7,
+      "fisher_p_two_sided": 0.0025
+    },
+    "l3_eligible_upper_global": {
+      "k": 8,
+      "n": 18,
+      "pct": 44.4,
+      "background_pct": 7.03,
+      "fold": 6.3,
+      "fisher_p_two_sided": 1.4e-05
+    }
+  },
+  "strictly_l2_conditioned_tests": {
+    "reservoir_in_lower_l2": {
+      "k": 6,
+      "n": 7,
+      "pct": 85.7,
+      "bg_k": 7024,
+      "bg_n": 41360,
+      "bg_pct": 17.0,
+      "fold": 5.05,
+      "fisher_p_two_sided": 0.000143
+    },
+    "reservoir_in_upper_l2": {
+      "k": 10,
+      "n": 11,
+      "pct": 90.9,
+      "bg_k": 14721,
+      "bg_n": 49057,
+      "bg_pct": 30.0,
+      "fold": 3.03,
+      "fisher_p_two_sided": 4.73e-05
+    },
+    "l3_in_lower_l2": {
+      "k": 4,
+      "n": 7,
+      "pct": 57.1,
+      "bg_k": 6629,
+      "bg_n": 41360,
+      "bg_pct": 16.0,
+      "fold": 3.57,
+      "fisher_p_two_sided": 0.0153
+    },
+    "l3_in_upper_l2": {
+      "k": 8,
+      "n": 11,
+      "pct": 72.7,
+      "bg_k": 14053,
+      "bg_n": 49057,
+      "bg_pct": 28.6,
+      "fold": 2.54,
+      "fisher_p_two_sided": 0.0031
+    }
+  }
+}
