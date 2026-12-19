@@ -82,7 +82,7 @@ Floating photovoltaics (FPV) generate clean electricity while reducing land-use 
 |---|---|
 | 🌍 | **Global Three-Level + L2.5 Hierarchy:** Unifies `20,942` reservoirs and `179,034` natural lakes across `179` countries, narrowing `16,735 TWh yr⁻¹` (L1) to `3,986 TWh yr⁻¹` (L2) and `658 TWh yr⁻¹` (L3) |
 | 🛣️ | **Onshore Access Outweighs Plant Cost (`7–11×`):** Isolates `1,929 TWh yr⁻¹` of cost-competitive supply (`LCOE ≤ 100 USD MWh⁻¹`) stranded between `L2.5` (`2,587 TWh yr⁻¹`) and `L3` (`658 TWh yr⁻¹`) by missing roads and grids |
-| 🎯 | **High-Return `≤20 km` Near-Shore Zone:** Extending feeder roads, grid links, and settlement reach within `20 km` unlocks `+746 TWh yr⁻¹` (`39%` of stranded supply), more than doubling global deployable potential |
+| 🎯 | **High-Return `≤20 km` Near-Shore Zone:** Extending road and population-centre reach to `20 km` (while keeping the `25 km` grid limit) unlocks `+746 TWh yr⁻¹` (`39%` of stranded supply), more than doubling global deployable potential |
 | 🔄 | **Lake-to-Reservoir Host Reversal (`>6×` Retention):** Winter ice on northern lakes and built-in dam infrastructure flip global dominance from natural lakes (`68%` of L1) to mid-latitude reservoirs (`75.0–79.5%` of L3) |
 | 📈 | **2090 Ensemble & `2.5–3×` Network Pacing:** Across `288` SSP-CMIP6 trajectories and `0.1×–10×` buildout simulations, moderate `2.5–3×` network expansion captures `~80%` of tenfold gains (`~401 TWh yr⁻¹`) at `30%` of the effort |
 
@@ -132,7 +132,7 @@ print("Sample potentials (TWh/yr):", summary["sample_potentials_twh_yr"])
 Canada, Russia, and northern Europe hold vast inland lake area, dominating theoretical supply (`L1`). Accounting for prolonged winter ice (`>182.5` days), protected areas, dry-season shrinkage, and onshore connectivity shifts viable supply dramatically southward—concentrating half of global deployable electricity (`L3`) into **fewer than 200 connected mid-latitude hubs** across the eastern United States, eastern China, and India.
 
 ### Q2 · Why is building short reservoir roads more effective than waiting for cheaper solar panels?
-Nearly half of global practical potential already achieves levelized generation costs below `100 USD MWh⁻¹`, yet over two-thirds of blocked water bodies fail multiple onshore distance thresholds simultaneously. Even through 2090, warming-shortened lake ice and falling PV capital costs barely expand economic potential (`+12–16%`) if road and power-grid networks stay static—making coordinated near-shore infrastructure the decisive policy lever.
+Nearly half of global practical potential already achieves levelized generation costs below `100 USD MWh⁻¹`, yet over two-thirds of blocked water bodies lie beyond multiple onshore distance limits simultaneously. Even through 2090, warming-shortened lake ice and falling PV capital costs barely expand economic potential (`+13–19%`) if road and power-grid networks stay static—making coordinated near-shore infrastructure a central policy lever.
 
 <p align="center">
   <img src="docs/assets/contraction_frontier.svg" width="100%" alt="Stage-by-stage contraction, 20 km unlocking, lake-to-reservoir reversal, and 2090 pacing"/>
