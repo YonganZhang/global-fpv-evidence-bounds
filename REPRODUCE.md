@@ -107,3 +107,29 @@ python3 -m src.pipeline.operating_site_enrichment \
   --enrichment-csv data/aggregates/operating_fpv_enrichment.csv \
   --out-json outputs/full_run/operating_fpv_fisher_audit.json
 ```
+
+---
+
+## Provenance Index for Supplementary Tables S11 and S12
+
+This index separates **packaged offline aggregate verification** (runnable directly from this repository in seconds with zero external data downloads) from **upstream full-inventory rebuilds** (requiring licensed third-party geospatial datasets under `$FPV_DATA_ROOT`).
+
+| Table / Panel | Packaged Aggregate Inputs (Offline Verification) | Upstream Full-Inventory Source & Script | Output Artifact & Scope |
+| :--- | :--- | :--- | :--- |
+| **Table S11a (Baseline A & Upgraded D economic sweeps)** | `data/aggregates/table_s11_structural_sensitivities.csv`, `data/aggregates/cross_sensitivity_d_economic.csv`, `data/aggregates/cross_sensitivity_d_economic.json`, `data/aggregates/ablations_and_cobenefits.csv` | `src/analysis/cross_sensitivity_d_economic.py` over full 199,976-site inventory + GRIP4 vector distances + 2026 GMWID lines | Exact L3, 8-factor Shapley `access/cost` and `roads+grids/cost` ratios across CAPEX (`600–1,500 USD/kW`), O&M (`1%, 2%, 3%`), WACC (`4%, 8%, 12%`) and financing-score removal |
+| **Table S11b (Hydropower removal, 2026 grids, gap decomp, 2×2 matrix, 20 km single-factor)** | `data/aggregates/matrix_2x2_comparison.csv`, `data/aggregates/grid_2026_snapshot_comparison.csv`, `data/aggregates/cross_sensitivity_d_economic.csv`, `data/aggregates/table_s11_structural_sensitivities.csv` | `src/analysis/cross_sensitivity_d_economic.py` + upstream GRIP4 vector (259.7M segments) & GMWID/GridGrapher distance tables | A/B/C/D/D14/D-H totals, lower-to-upper gap decomposition, and A vs. D 20 km single-factor unlocking (`road-only`, `pop-only`, `both-required`, `joint`, `pop sole lock`) |
+| **Table S11c (Regional access-bottleneck Shapley)** | `data/aggregates/matrix_2x2_country_shapley.csv`, `data/aggregates/si_access_shapley_country_endpoints.csv` | Upstream 3-factor Shapley decomposition on L2.5 across A and D networks | Global and USA/CHN/IND/BRA/CAN/AUS road, grid and population-centre shares at core lower and upper endpoints |
+| **Table S11d (2081–2100 multi-rate scaling, 3 rules × 5 paces)** | `data/aggregates/cross_sensitivity_d_economic.csv`, `data/aggregates/infrastructure_growth.csv`, `data/aggregates/infrastructure_multiples_v18.csv`, `data/aggregates/bottleneck_counterfactual.csv` | `src/analysis/cross_sensitivity_d_economic.py` + `src/pipeline/fig5.py` over 84 CMIP6 waterbody partitions | Unanchored (`1995–2014` baseline, matching Tables S7–S10) and anchored (`2019–2023` baseline, matching Fig. 5e) 4-SSP × 3-ESM gains across fixed-width, primary probability and upper-bound scaling rules (`1×, 2×, 2.5×, 3×, 10×`) |
+| **Table S11e (Equivalent land area & gross CO2 / lifecycle CO2e)** | `data/aggregates/ablations_and_cobenefits.csv`, `data/aggregates/table_s11_structural_sensitivities.csv` | Upstream A/D deployed surface area (`100 W/m^2`) + IEA 2024 (`445 g/kWh`) & IPCC AR5 Annex III Table A.III.2 (`760 / 820 g CO2eq/kWh`) benchmarks | Capacity-equivalent ground-mounted land (`1.5–2.5 ha/MW`, `20–30 W/m^2`) and gross direct CO2 / lifecycle coal CO2e displacement |
+| **Table S2 / ED Table 2 (Cross-model LLM consistency & signed bias)** | `data/llm_scores/audit_pairs.csv`, `data/aggregates/cross_sensitivity_d_economic.csv` | `python3 -B -m src.verify.reproduce_manuscript_headlines --data-dir data --results-dir results` & `src/analysis/cross_sensitivity_d_economic.py` | 471 stratified audit groups (`MAD`, Pearson `r`, Spearman `rho`, signed mean bias primary minus secondary) |
+| **Table S12 (18 polygon-verified operating FPV hosts)** | `data/aggregates/table_s12_operating_hosts_verified.csv`, `data/aggregates/table_s12_strict_l2_fisher_summary.json`, `data/aggregates/operating_fpv_enrichment.csv` | `python3 -m src.pipeline.operating_site_enrichment` + upstream GEM/OSM polygon matching & A/D network Fisher exact tests | Two-sided Fisher exact enrichment for reservoir share, 10 km road, 20–25 km corridor, and global vs. strictly L2-conditioned L3 across A and D networks |
+
+**Offline verification commands (packaged aggregates, no `$FPV_DATA_ROOT` required):**
+
+```bash
+python3 -B -m src.verify.verify_checksums --root .
+python3 -B -m src.verify.reproduce_manuscript_headlines --data-dir data --results-dir results
+python3 -B -m src.pipeline.operating_site_enrichment \
+  --enrichment-csv data/aggregates/operating_fpv_enrichment.csv \
+  --out-json results/operating_fpv_fisher_audit.json
+```
