@@ -167,7 +167,7 @@ Nearly half of global practical potential already achieves levelized generation 
 
 <p align="center">
   <img src="docs/assets/fig3.png" width="96%" alt="Figure 3: Cost-viable potential locked by onshore access and near-shore unlocking"/><br>
-  <sub><b>Fig. 3 | Cost-viable potential locked by onshore access and ≤20 km corridor unlocking.</b></sub>
+  <sub><b>Fig. 3 | Cost-viable potential locked by onshore access and ≤20 km rapid-gain zone.</b></sub>
 </p>
 
 <p align="center">
