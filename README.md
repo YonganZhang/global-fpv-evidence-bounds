@@ -12,7 +12,7 @@
 
 <p align="center">
   <img alt="Global Waters" src="https://img.shields.io/badge/Global%20Waters-199%2C976%20(179%20Countries)-0E7490?style=flat-square">
-  <a href="REPRODUCE.md"><img alt="Compute Capsule" src="https://img.shields.io/badge/Compute%20Capsule-Offline%20CPU%20Verified%20(45%2F45)-137333?style=flat-square&logo=githubactions&logoColor=white"></a>
+  <a href="REPRODUCE.md"><img alt="Compute Capsule" src="https://img.shields.io/badge/Compute%20Capsule-Offline%20CPU%20Verified%20(51%2F51)-137333?style=flat-square&logo=githubactions&logoColor=white"></a>
   <a href="requirements.txt"><img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white"></a>
   <a href="DATA_LICENSES.md"><img alt="Aggregate Data: CC BY 4.0" src="https://img.shields.io/badge/Aggregate%20Data-CC%20BY%204.0-0284C7?style=flat-square"></a>
   <a href="LICENSE"><img alt="Code License: MIT" src="https://img.shields.io/badge/Code%20License-MIT-6E6E73?style=flat-square&logo=opensourceinitiative&logoColor=white"></a>
@@ -70,7 +70,7 @@
 
 ## 📄 Abstract
 
-Floating photovoltaics (FPV) generate clean electricity while reducing land-use competition and curbing reservoir evaporation, yet single-tier or static assessments overstate deployable supply by an order of magnitude. Integrating multi-decade satellite observations, water-cooled photovoltaic physics, national cost-of-capital modelling, and large language model-assisted contextual feasibility weights across **199,976 lakes and reservoirs in 179 countries**, we resolve global **theoretical (L1)**, **practical (L2)**, **cost-viable (L2.5)**, and **economic (L3)** potential through 2090. Of **16,735 TWh yr⁻¹** theoretical potential, only **17.0–27.3%** remains practical and **2.7–8.9%** economic—with missing onshore road and power-grid access, rather than plant generation cost, emerging as the leading techno-economic bottleneck across every continent. Accounting for boreal lake ice and collocated dam roads and hydropower lines shifts global leadership from northern natural lakes to mid-latitude reservoirs, where targeted **≤20 km near-shore connections** and **2.5–3× historical network expansion** unlock terawatt-scale clean energy without encroaching on remote natural lake ecosystems.
+Floating photovoltaics (FPV) generate electricity while reducing land competition and potentially curbing evaporation, making global developable potential vital for energy planning. Yet existing assessments remain largely single-tier, regional or static, leaving potential-reduction mechanisms, spatiotemporal patterns and future development strategies for global FPV unclear. Integrating satellite observations and physical-economic modelling, this study develops a large language model-assisted three-level assessment framework accounting for environmental and techno-economic factors. Of **16,735 TWh yr⁻¹** theoretical potential, only **17.0–27.3%** remains practical and **2.7–8.9%** economic. Global potential-reduction mechanisms reveal that beyond northern ice, missing road and grid access emerges as the leading bottleneck. Global spatiotemporal patterns show potential shifting from northern lakes to mid-latitude reservoirs, while warming and falling costs widen the access gap under static networks. These findings move global FPV assessment beyond static resource totals, enabling future development strategies tailored to national bottlenecks and differentiated clean-energy planning worldwide.
 
 ---
 
@@ -82,9 +82,9 @@ Floating photovoltaics (FPV) generate clean electricity while reducing land-use 
 |---|---|
 | 🌍 | **Global Three-Level + L2.5 Hierarchy:** Unifies `20,942` reservoirs and `179,034` natural lakes across `179` countries, narrowing `16,735 TWh yr⁻¹` (L1) to `3,986 TWh yr⁻¹` (L2) and `658 TWh yr⁻¹` (L3) |
 | 🛣️ | **Onshore Access Outweighs Plant Cost (`7–11×`):** Isolates `1,929 TWh yr⁻¹` of cost-competitive supply (`LCOE ≤ 100 USD MWh⁻¹`) stranded between `L2.5` (`2,587 TWh yr⁻¹`) and `L3` (`658 TWh yr⁻¹`) by missing roads and grids |
-| 🎯 | **High-Return `≤20 km` Near-Shore Zone:** Extending road and population-centre reach to `20 km` (while keeping the `25 km` grid limit) unlocks `+746 TWh yr⁻¹` (`39%` of stranded supply), more than doubling global deployable potential |
+| 🎯 | **`≤20 km` Corridor Unlocking Zone:** Extending road and population-centre reach to `20 km` (while keeping the `25 km` grid limit) unlocks `+746 TWh yr⁻¹` (`39%` of stranded baseline supply; `26–28%` on updated maps), more than doubling baseline economic output |
 | 🔄 | **Lake-to-Reservoir Host Reversal (`>6×` Retention):** Winter ice on northern lakes and built-in dam infrastructure flip global dominance from natural lakes (`68%` of L1) to mid-latitude reservoirs (`75.0–79.5%` of L3) |
-| 📈 | **2090 Ensemble & `2.5–3×` Network Pacing:** Across `288` SSP-CMIP6 trajectories and `0.1×–10×` buildout simulations, moderate `2.5–3×` network expansion captures `~80%` of tenfold gains (`~401 TWh yr⁻¹`) at `30%` of the effort |
+| 📈 | **2090 Ensemble & `2.5–3×` Network Pacing:** Across `288` SSP-CMIP6 trajectories and `0.1×–10×` buildout simulations, moderate `2.5–3×` historical network expansion captures `71–78%` of tenfold gains under the reference proximity-scaling model (`71–85%` across alternative scaling rules) |
 
 <p align="center">
   <img src="docs/assets/overview.svg" width="100%" alt="Three-level global floating photovoltaic assessment engine"/>
@@ -104,7 +104,7 @@ git clone https://github.com/YonganZhang/global-fpv-evidence-bounds.git
 cd global-fpv-evidence-bounds
 python3 -m pip install -r requirements.txt
 
-# 2. Run the 18-invariant physical-economic smoke test and reproduce all 45 manuscript headlines
+# 2. Run the 18-invariant physical-economic smoke test and reproduce all 51 manuscript headlines
 bash scripts/run_reproduction.sh
 
 # 3. Independently verify cryptographic SHA-256 integrity across all packaged files
@@ -167,7 +167,7 @@ Nearly half of global practical potential already achieves levelized generation 
 
 <p align="center">
   <img src="docs/assets/fig3.png" width="96%" alt="Figure 3: Cost-viable potential locked by onshore access and near-shore unlocking"/><br>
-  <sub><b>Fig. 3 | Cost-viable potential locked by onshore access and high-return ≤20 km near-shore unlocking.</b></sub>
+  <sub><b>Fig. 3 | Cost-viable potential locked by onshore access and ≤20 km corridor unlocking.</b></sub>
 </p>
 
 <p align="center">
@@ -176,8 +176,8 @@ Nearly half of global practical potential already achieves levelized generation 
 </p>
 
 <p align="center">
-  <img src="docs/assets/fig5.png" width="96%" alt="Figure 5: Future trajectories and high-return network expansion through 2090"/><br>
-  <sub><b>Fig. 5 | Future trajectories, national bottleneck archetypes, and 2.5–3× high-return network expansion through 2090.</b></sub>
+  <img src="docs/assets/fig5.png" width="96%" alt="Figure 5: Future trajectories and multi-rate network expansion through 2090"/><br>
+  <sub><b>Fig. 5 | Future trajectories, national bottleneck archetypes, and 2.5–3× corridor expansion through 2090.</b></sub>
 </p>
 
 </details>
@@ -224,11 +224,11 @@ Nearly half of global practical potential already achieves levelized generation 
 ├── SHA256SUMS.txt                  # Cryptographic SHA-256 manifest verified by verify_checksums.py
 ├── docs/assets/                    # Embedded-font animated SVGs, 1080p video covers & Main Figs 1-5
 ├── scripts/
-│   └── run_reproduction.sh         # One-command offline CPU smoke test + 45-headline verifier
+│   └── run_reproduction.sh         # One-command offline CPU smoke test + 51-headline verifier
 ├── src/
 │   ├── core/                       # Water-cooled thermal, three-level hierarchy, evaporation & LLM kernels
 │   ├── pipeline/                   # Full-inventory CLI, continuous connection LCOE, Shapley & site enrichment
-│   └── verify/                     # 18-invariant smoke test, 45-headline verifier & SHA-256 checker
+│   └── verify/                     # 18-invariant smoke test, 51-headline verifier & SHA-256 checker
 ├── data/
 │   ├── smoke_sample/               # 120-site multi-archetype offline CPU benchmark sample
 │   ├── llm_scores/                 # Frozen contextual scores, 471 audit pairs & 199,976-ID mapping

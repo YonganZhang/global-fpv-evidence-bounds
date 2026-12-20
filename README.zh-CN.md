@@ -11,7 +11,7 @@
 
 <p align="center">
   <img alt="全球水体覆盖" src="https://img.shields.io/badge/Global%20Waters-199%2C976%20(179%20Countries)-0E7490?style=flat-square">
-  <a href="REPRODUCE.md"><img alt="计算胶囊" src="https://img.shields.io/badge/Compute%20Capsule-Offline%20CPU%20Verified%20(45%2F45)-137333?style=flat-square&logo=githubactions&logoColor=white"></a>
+  <a href="REPRODUCE.md"><img alt="计算胶囊" src="https://img.shields.io/badge/Compute%20Capsule-Offline%20CPU%20Verified%20(51%2F51)-137333?style=flat-square&logo=githubactions&logoColor=white"></a>
   <a href="requirements.txt"><img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white"></a>
   <a href="DATA_LICENSES.md"><img alt="聚合数据协议: CC BY 4.0" src="https://img.shields.io/badge/Aggregate%20Data-CC%20BY%204.0-0284C7?style=flat-square"></a>
   <a href="LICENSE"><img alt="代码协议: MIT" src="https://img.shields.io/badge/Code%20License-MIT-6E6E73?style=flat-square&logo=opensourceinitiative&logoColor=white"></a>
@@ -81,9 +81,9 @@
 |---|---|
 | 🌍 | **全球三级 + L2.5 耦合评估体系：** 统一覆盖 `179` 国 `20,942` 座水库与 `179,034` 座天然湖泊，追踪全球潜力从 `16,735`（L1）至 `3,986`（L2）再到 `658 TWh yr⁻¹`（L3）的逐级缩减全链条 |
 | 🛣️ | **陆上接入瓶颈远超组件造价（`7–11×`）：** 精准剥离出 `1,929 TWh yr⁻¹` 本身度电成本已具竞争力（`≤100 USD MWh⁻¹`）、仅因缺乏进场道路与输电网而被锁死在 `L2.5`（`2,587`）与 `L3`（`658 TWh yr⁻¹`）之间的潜力池 |
-| 🎯 | **水库周边 `≤20 km` 高回报近岸圈：** 将最后一公里道路与人口中心覆盖延伸至 `20 km`（同时保持 `25 km` 电网阈值）即可解锁 `+746 TWh yr⁻¹`（占受困总量 `39%`），直接令全球经济潜力翻倍以上 |
+| 🎯 | **`≤20 km` 走廊解锁区：** 将最后一公里道路与人口中心覆盖延伸至 `20 km`（同时保持 `25 km` 电网阈值）即可解锁 `+746 TWh yr⁻¹`（占基线受困总量 `39%`；更新地图下为 `26–28%`），直接令基线经济潜力翻倍以上 |
 | 🔄 | **湖库主客彻底逆转（留存优势 `>6×`）：** 北方湖泊冰封与大坝自带路网输电线驱动全球主力载体从天然湖泊（占 L1 `68%`）逆转为中纬度水库（贡献 L3 `75.0–79.5%`），守护脆弱天然湖泊生态 |
-| 📈 | **2090 集合推演与 `2.5–3×` 黄金扩网节奏：** 基于 `288` 组 SSP-CMIP6 轨迹与 `0.1×–10×` 扩网模拟，仅靠变暖与组件降本无法突破静态电网锁定；以 `2.5–3×` 历史速度扩网可用三成投入捕获近八成十倍扩网收益（`~401 TWh yr⁻¹`） |
+| 📈 | **2090 集合推演与 `2.5–3×` 适度扩网节奏：** 基于 `288` 组 SSP-CMIP6 轨迹与 `0.1×–10×` 扩网模拟，在基准邻近度缩放模型下以 `2.5–3×` 历史速度扩网可捕获十倍扩网解锁增量的 `71–78%`（跨缩放规则为 `71–85%`） |
 
 <p align="center">
   <img src="docs/assets/overview.svg" width="100%" alt="全球漂浮式光伏三级潜力评估方法架构图"/>
@@ -103,7 +103,7 @@ git clone https://github.com/YonganZhang/global-fpv-evidence-bounds.git
 cd global-fpv-evidence-bounds
 python3 -m pip install -r requirements.txt
 
-# 2. 一键运行 18 项物理—经济不变量冒烟验证，并精确复现论文全部 45 项核心定量指标
+# 2. 一键运行 18 项物理—经济不变量冒烟验证，并精确复现论文全部 51 项核心定量指标
 bash scripts/run_reproduction.sh
 
 # 3. 独立核验全仓打包文件的 SHA-256 密码学哈希完整性
@@ -199,7 +199,7 @@ print("Sample potentials (TWh/yr):", summary["sample_potentials_twh_yr"])
 ## ❓ 常见问题与排障
 
 - **离线复现是否需要配置大模型 API 密钥或联网下载数据？**  
-  完全不需要。`bash scripts/run_reproduction.sh` 直接读取 `data/llm_scores/` 中已冻结校验的公开评估记录，确定性重建全部 `199,976` 座水体的语境权重与 `45` 项正文定量结论。
+  完全不需要。`bash scripts/run_reproduction.sh` 直接读取 `data/llm_scores/` 中已冻结校验的公开评估记录，确定性重建全部 `199,976` 座水体的语境权重与 `51` 项正文定量结论。
 - **为什么仓库不直接打包分发 HydroLAKES、WDPA 与 LandScan 原始矢量/栅格大表？**  
   严格遵守上游数据源重分发条约（详见 [`DATA_LICENSES.md`](DATA_LICENSES.md)）：本仓库分发许可合规的聚合基准结果、120 水体多原型冒烟样本及完整参数化流水线源码（`src/pipeline/`）；从上游官方渠道获取原始数据后的完整重算步骤详见 [`REPRODUCE.md`](REPRODUCE.md)。
 - **论文正文中引用的 `v1.1.0-llm-v124-v125` 冻结证据档案在哪里？**  
@@ -223,11 +223,11 @@ print("Sample potentials (TWh/yr):", summary["sample_potentials_twh_yr"])
 ├── SHA256SUMS.txt                  # 全仓打包文件 SHA-256 校验清单
 ├── docs/assets/                    # 内嵌字体动态 SVG、1080p 视频播放封面与主图 1-5
 ├── scripts/
-│   └── run_reproduction.sh         # 一键离线 CPU 冒烟测试 + 45 项核心指标复现入口
+│   └── run_reproduction.sh         # 一键离线 CPU 冒烟测试 + 51 项核心指标复现入口
 ├── src/
 │   ├── core/                       # 水冷热力学、三级潜力核、Penman 蒸发与语境权重重建核
 │   ├── pipeline/                   # 全量水体 CLI、连续并网成本 LCOE、Shapley 归因与实测电站核验
-│   └── verify/                     # 18 项物理不变量测试、45 项主文指标核验与 SHA-256 门禁
+│   └── verify/                     # 18 项物理不变量测试、51 项主文指标核验与 SHA-256 门禁
 ├── data/
 │   ├── smoke_sample/               # 120 座代表性多原型水体离线 CPU 基准测试样本
 │   ├── llm_scores/                 # 冻结语境评分、471 组审计对照及 199,976 水体映射表

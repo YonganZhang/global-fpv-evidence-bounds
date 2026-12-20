@@ -21,7 +21,7 @@ python3 -m src.verify.run_smoke_test \
   --data-dir "${REPO_ROOT}/data" \
   --results-dir "${REPO_ROOT}/results"
 
-echo "[3/3] Reconstructing 199,976 waterbody weights & verifying 45 manuscript headlines..."
+echo "[3/3] Reconstructing 199,976 waterbody weights & verifying 51 manuscript headlines..."
 python3 -m src.verify.reproduce_manuscript_headlines \
   --data-dir "${REPO_ROOT}/data" \
   --results-dir "${REPO_ROOT}/results"
