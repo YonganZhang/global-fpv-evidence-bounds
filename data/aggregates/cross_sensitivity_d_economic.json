@@ -20,7 +20,8 @@
       "road_grid_loss": 648.1369165259143,
       "cost_loss": 277.13965425037765,
       "access_cost": 5.435873022432122,
-      "road_grid_cost": 2.3386653861535267
+      "road_grid_cost": 2.3386653861535267,
+      "reservoir_share_pct": 70.06605872697666
     },
     {
       "cell": "D",
@@ -42,7 +43,8 @@
       "road_grid_loss": 656.5346442116197,
       "cost_loss": 191.14769432001697,
       "access_cost": 8.037127537835877,
-      "road_grid_cost": 3.4346982135837747
+      "road_grid_cost": 3.4346982135837747,
+      "reservoir_share_pct": 69.29301300573653
     },
     {
       "cell": "D",
@@ -64,7 +66,8 @@
       "road_grid_loss": 626.5348602773902,
       "cost_loss": 430.41517647598874,
       "access_cost": 3.3661326193372285,
-      "road_grid_cost": 1.4556523434120643
+      "road_grid_cost": 1.4556523434120643,
+      "reservoir_share_pct": 70.93086609290364
     },
     {
       "cell": "D",
@@ -86,7 +89,8 @@
       "road_grid_loss": 662.6305527988467,
       "cost_loss": 53.34019560266372,
       "access_cost": 29.323746707756573,
-      "road_grid_cost": 12.422724463458023
+      "road_grid_cost": 12.422724463458023,
+      "reservoir_share_pct": 67.68614391495859
     },
     {
       "cell": "D",
@@ -108,7 +112,8 @@
       "road_grid_loss": 625.805533385015,
       "cost_loss": 394.06748183317313,
       "access_cost": 3.6862008100495536,
-      "road_grid_cost": 1.5880669231417253
+      "road_grid_cost": 1.5880669231417253,
+      "reservoir_share_pct": 70.24103932402372
     },
     {
       "cell": "D",
@@ -130,7 +135,8 @@
       "road_grid_loss": 552.4941105659109,
       "cost_loss": 1386.8766424162197,
       "access_cost": 0.8883054635631016,
-      "road_grid_cost": 0.39837292926309176
+      "road_grid_cost": 0.39837292926309176,
+      "reservoir_share_pct": 74.76037414905316
     },
     {
       "cell": "D",
@@ -152,7 +158,8 @@
       "road_grid_loss": 666.2724954089607,
       "cost_loss": 7.89745030224861,
       "access_cost": 201.83553940057485,
-      "road_grid_cost": 84.3655192384377
+      "road_grid_cost": 84.3655192384377,
+      "reservoir_share_pct": 67.22945600585594
     },
     {
       "cell": "D",
@@ -174,7 +181,8 @@
       "road_grid_loss": 533.7053522453059,
       "cost_loss": 1192.450743378952,
       "access_cost": 1.0385440602552252,
-      "road_grid_cost": 0.4475701451055227
+      "road_grid_cost": 0.4475701451055227,
+      "reservoir_share_pct": 75.49303039940753
     },
     {
       "cell": "D",
@@ -196,7 +204,8 @@
       "road_grid_loss": 478.7156706517639,
       "cost_loss": 2278.183042043881,
       "access_cost": 0.48103109210157985,
-      "road_grid_cost": 0.2101304688065285
+      "road_grid_cost": 0.2101304688065285,
+      "reservoir_share_pct": 66.79419422175675
     },
     {
       "cell": "D",
@@ -218,7 +227,8 @@
       "road_grid_loss": 666.7028185499388,
       "cost_loss": 294.971366192903,
       "access_cost": 5.478064540778775,
-      "road_grid_cost": 2.260228940709905
+      "road_grid_cost": 2.260228940709905,
+      "reservoir_share_pct": 75.37426869013647
     },
     {
       "cell": "D",
@@ -240,7 +250,8 @@
       "road_grid_loss": 675.05851168308,
       "cost_loss": 202.9481096845114,
       "access_cost": 8.11155646016318,
-      "road_grid_cost": 3.3262616376790977
+      "road_grid_cost": 3.3262616376790977,
+      "reservoir_share_pct": 74.68625192283717
     },
     {
       "cell": "D",
@@ -262,7 +273,8 @@
       "road_grid_loss": 642.9538665856294,
       "cost_loss": 487.93751525402286,
       "access_cost": 3.183863278159667,
-      "road_grid_cost": 1.3176971363862116
+      "road_grid_cost": 1.3176971363862116,
+      "reservoir_share_pct": 75.88048416297079
     },
     {
       "cell": "D",
@@ -284,7 +296,8 @@
       "road_grid_loss": 679.8890435559805,
       "cost_loss": 57.8528399931209,
       "access_cost": 28.934857728731572,
-      "road_grid_cost": 11.752042659216452
+      "road_grid_cost": 11.752042659216452,
+      "reservoir_share_pct": 73.11657372734237
     },
     {
       "cell": "D",
@@ -306,7 +319,8 @@
       "road_grid_loss": 641.0200977813693,
       "cost_loss": 451.2792327480299,
       "access_cost": 3.4470870951270567,
-      "road_grid_cost": 1.4204511337203067
+      "road_grid_cost": 1.4204511337203067,
+      "reservoir_share_pct": 75.26817663171481
     },
     {
       "cell": "D",
@@ -328,7 +342,8 @@
       "road_grid_loss": 567.1622589261505,
       "cost_loss": 1592.868542631177,
       "access_cost": 0.8287567393815822,
-      "road_grid_cost": 0.3560634438729542
+      "road_grid_cost": 0.3560634438729542,
+      "reservoir_share_pct": 79.61669575232959
     },
     {
       "cell": "D",
@@ -350,7 +365,8 @@
       "road_grid_loss": 683.548930756366,
       "cost_loss": 8.002340516578162,
       "access_cost": 213.23754555683777,
-      "road_grid_cost": 85.41862588080102
+      "road_grid_cost": 85.41862588080102,
+      "reservoir_share_pct": 72.72956571424116
     },
     {
       "cell": "D",
@@ -372,7 +388,8 @@
       "road_grid_loss": 551.2730771484253,
       "cost_loss": 1402.8342762743696,
       "access_cost": 0.9496432153800526,
-      "road_grid_cost": 0.39297092070810363
+      "road_grid_cost": 0.39297092070810363,
+      "reservoir_share_pct": 79.49197725679771
     },
     {
       "cell": "D",
@@ -394,7 +411,8 @@
       "road_grid_loss": 487.8748970322788,
       "cost_loss": 2693.4243324811623,
       "access_cost": 0.4328923774965856,
-      "road_grid_cost": 0.18113554969738174
+      "road_grid_cost": 0.18113554969738174,
+      "reservoir_share_pct": 72.24530818469147
     }
   ],
   "unlock20": [
