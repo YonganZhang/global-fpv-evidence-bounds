@@ -58,7 +58,7 @@ python3 -m src.verify.reproduce_manuscript_headlines \
 - **Reduction Mechanisms & Near-Shore Unlocking (Figs. 2–3)**: Ice cover removes `34.2%` of L1; missing road access removes `53.1%` of L2 versus `2.9%` for generation cost; access locks `1,928.82 TWh yr^-1` (`74.6%` of L2.5); `20 km` extensions unlock `+746.33 TWh yr^-1`.
 - **Host Reversal (Fig. 4, Extended Data Table 2)**: Lakes drop from `11,391.09` (L1) to `164.73 TWh yr^-1` (L3), whereas reservoirs retain `493.33` of `5,343.94 TWh yr^-1` (`75.0%` of lower L3).
 - **2090 Ensemble & Network Expansion (Fig. 5)**: `288` late-century trajectories across 4 SSPs and 3 CMIP6 models; `1,260` multi-rate (`0.1x–10x`) expansion runs confirming that `3x` pace captures `~78%` of `10x` unlocked gains under SSP2-4.5.
-- **Robustness & Empirical Plant Validation (Extended Data Table 3)**: LLM weight ablation `alpha in {0, 0.25, 0.5, 0.75}` (`1,130.50`, `879.87`, `658.07`, `469.00 TWh yr^-1`); 2026 GMWID (`769.19 TWh yr^-1`) and GridGrapher (`759.76 TWh yr^-1`) transmission snapshots; independent `scipy.stats.fisher_exact` verification of 18 polygon-verified operating FPV sites (`16/18` reservoirs, `p = 2.59e-14`; `16/18` within `20 km` road & `25 km` grid, `p = 1.70e-8`).
+- **Robustness & Empirical Plant Validation (Extended Data Table 2)**: LLM weight ablation `alpha in {0, 0.25, 0.5, 0.75}` (`1,130.50`, `879.87`, `658.07`, `469.00 TWh yr^-1`); 2026 GMWID (`769.19 TWh yr^-1`) and GridGrapher (`759.76 TWh yr^-1`) transmission snapshots; independent `scipy.stats.fisher_exact` verification of 18 polygon-verified operating FPV sites (`16/18` reservoirs, `p = 2.59e-14`; `16/18` within `20 km` road & `25 km` grid, `p = 1.70e-8`).
 - **Evaporation & Demand Co-Benefits (Extended Data Table 4)**: `218.94`, `65.28`, and `11.54 km^3 yr^-1` avoided evaporation across `L1`, `L2`, and `L3`; `119 -> 94 -> 14` countries meeting `>= 10%` of national final electricity demand (`25,090.07 TWh yr^-1` across 142 matched countries).
 
 Or execute Tiers 1, 2, and SHA-256 verification together in one command:
@@ -91,7 +91,7 @@ python3 -m src.pipeline.cli_full_pipeline \
   --wacc-csv data/aggregates/country_cost_trajectories_wacc_learning.csv \
   --out-dir outputs/full_run
 
-# 2. Continuous full-distance road + transmission connection-cost LCOE test (Extended Data Table 3)
+# 2. Continuous full-distance road + transmission connection-cost LCOE test (Extended Data Table 2)
 python3 -m src.pipeline.continuous_connection_lcoe \
   --inventory "${FPV_DATA_ROOT}/inventory/waterbodies_199976.parquet" \
   --evaluated outputs/full_run/evaluated_core_lower.parquet \
@@ -102,7 +102,7 @@ python3 -m src.pipeline.shapley_and_inequality \
   --evaluated outputs/full_run/evaluated_core_lower.parquet \
   --out-dir outputs/full_run/attribution_and_gini
 
-# 4. Operating inland-water FPV host enrichment test (Extended Data Table 3)
+# 4. Operating inland-water FPV host enrichment test (Extended Data Table 2)
 python3 -m src.pipeline.operating_site_enrichment \
   --enrichment-csv data/aggregates/operating_fpv_enrichment.csv \
   --out-json outputs/full_run/operating_fpv_fisher_audit.json
