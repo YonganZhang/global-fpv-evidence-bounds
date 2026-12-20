@@ -21,6 +21,7 @@ from scipy.stats import fisher_exact
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 
+from src.pipeline.fig5 import reproduce as reproduce_fig5
 from src.core.llm_score_reconstructor import reconstruct_waterbody_weights
 
 
@@ -125,13 +126,14 @@ def verify_and_reproduce(data_dir: Path, results_dir: Path, *, include_llm_full:
     late_trajectories = ens[ens["window"] == "2081_2100"]
     assert_close("2090 multi-model ensemble trajectory count", float(len(late_trajectories)), 288.0, tol=0.0)
 
-    mult_df = pd.read_csv(agg_dir / "infrastructure_multiples_v18.csv")
-    assert_close("Multi-rate expansion rows (15x7x4x3)", float(len(mult_df)), 1260.0, tol=0.0)
-    m2090_ssp245 = mult_df[(mult_df["mid_year"] == 2090) & (mult_df["experiment"] == "ssp245")]
-    gain_3x = float((m2090_ssp245[m2090_ssp245["mult"] == 3.0]["L3"] - m2090_ssp245[m2090_ssp245["mult"] == 3.0]["R"]).mean())
-    gain_10x = float((m2090_ssp245[m2090_ssp245["mult"] == 10.0]["L3"] - m2090_ssp245[m2090_ssp245["mult"] == 10.0]["R"]).mean())
-    assert_close("2090 SSP2-4.5 3x network gain share of 10x (%)", 100.0 * gain_3x / gain_10x, 78.0, tol=2.5)
-
+    fig5 = reproduce_fig5(agg_dir, results_dir / "fig5")
+    assert_close("Multi-rate expansion rows (15x7x4x3)", fig5["rows"], 1260, tol=0)
+    for pace, expected in [(1,228.4), (2.5,368.1), (3,401.5), (10,516.4)]:
+        assert_close(f"2090 anchored mean gain at {pace}x", fig5["gain_by_pace"][pace], expected, tol=0.05)
+    assert_close("2090 anchored gain at 3x / gain at 10x (%)", fig5["gain3_per_gain10_pct"], 77.7, tol=0.05)
+    assert_close("2090 locked / L2 (%)", fig5["static_mean"]["locked_pct_L2"], 58.8, tol=0.05)
+    assert_close("2090 locked / current L3", fig5["static_mean"]["locked_per_current_L3"], 4.7, tol=0.05)
+    
     # 6. Extended Data Table 3: LLM alpha ablation, 2026 grid snapshots, & operating plant Fisher test
     ablation = pd.read_csv(agg_dir / "authentic_l25_current_validation.csv")
     ab_core = ablation[

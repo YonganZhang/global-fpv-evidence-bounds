@@ -17,10 +17,10 @@ from pathlib import Path
 
 import pandas as pd
 
+from src.pipeline.fig5 import reproduce as reproduce_fig5
 from src.core.fpv_evaporation import compute_penman_water_savings
 from src.core.fpv_hierarchy_kernel import (
     compute_stepwise_ledger,
-    evaluate_multi_rate_network_expansion,
     evaluate_three_level_hierarchy,
 )
 from src.core.fpv_thermal import PRIMARY_SCENARIO, annual_specific_yield, monthly_poa_irradiation
@@ -85,9 +85,6 @@ def run_global_pipeline(data_root: Path, llm_dir: Path, wacc_csv: Path, out_dir:
                 )
                 evap = compute_penman_water_savings(clim, wb_evap)
                 evap.to_parquet(out_dir / "waterbody_evaporation_savings_core_lower.parquet", index=False)
-                exp_df = evaluate_multi_rate_network_expansion(ev, inv)
-                exp_df.to_csv(out_dir / "network_expansion_multiples_2090.csv", index=False)
-
     pd.DataFrame(summaries).to_csv(out_dir / "global_ledger_summary.csv", index=False)
     receipt = {
         "status": "completed",
@@ -114,13 +111,21 @@ def main() -> None:
         default=Path("data/aggregates/country_cost_trajectories_wacc_learning.csv"),
     )
     parser.add_argument("--out-dir", type=Path, default=Path("outputs/full_run"))
+    parser.add_argument("--fig5-only", action="store_true", help="Run the offline 15-pace check only.")
+    parser.add_argument("--aggregates", type=Path, default=Path("data/aggregates"))
     args = parser.parse_args()
+    if args.fig5_only:
+        print(json.dumps(reproduce_fig5(args.aggregates, args.out_dir / "fig5"), indent=2))
+        return
     receipt = run_global_pipeline(
         args.data_root.resolve(),
         args.llm_dir.resolve(),
         args.wacc_csv.resolve(),
         args.out_dir.resolve(),
     )
+    # The 84 future scenarios are separate from the current inventory.
+    receipt["fig5"] = reproduce_fig5(args.aggregates, args.out_dir / "fig5")
+    (args.out_dir / "pipeline_receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
     print(json.dumps(receipt, indent=2))
 
 
