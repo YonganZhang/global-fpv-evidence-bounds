@@ -3,7 +3,7 @@
 
 Evaluates reservoir host share and near-shore infrastructure colocation (<=20 km road
 and <=25 km power grid or hydropower) across verified operating inland-water FPV hosts
-relative to the 199,976-waterbody global inventory background (Extended Data Table 3).
+relative to the 199,976-waterbody global inventory background (Extended Data Table 2).
 """
 
 from __future__ import annotations

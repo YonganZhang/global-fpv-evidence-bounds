@@ -15,7 +15,7 @@ jobs:
           python-version: "3.11"
       - name: Install scientific dependencies
         run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
-      - name: Run offline CPU smoke test and 45-headline reproduction
+      - name: Verify primary network, delivery and capsule offline
         run: bash scripts/run_reproduction.sh
       - name: Verify cryptographic SHA-256 manifest
         run: python -m src.verify.verify_checksums --root .

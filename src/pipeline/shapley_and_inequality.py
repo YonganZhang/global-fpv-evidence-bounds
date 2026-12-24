@@ -17,9 +17,8 @@ def run_attribution_and_concentration(evaluated_df: pd.DataFrame, out_dir: Path)
         {
             "climate_ice": evaluated_df["pass_ice"].to_numpy(float),
             "conservation": evaluated_df["pass_protection"].to_numpy(float),
-            "water_persistence": (
-                evaluated_df["pass_observed_dry"].to_numpy(bool) & evaluated_df["pass_unconfirmed_dry"].to_numpy(bool)
-            ).astype(float),
+            "observed_dryup": evaluated_df["pass_observed_dry"].to_numpy(float),
+            "unknown_dryup": evaluated_df["pass_unconfirmed_dry"].to_numpy(float),
             "water_level": evaluated_df["pass_water_surface"].to_numpy(float),
             "ecological_area": evaluated_df["w_e"].to_numpy(float),
         },

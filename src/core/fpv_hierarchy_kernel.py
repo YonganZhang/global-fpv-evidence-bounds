@@ -8,7 +8,7 @@ Implements the exact equations in Methods Sections 1-4:
   contextual ecological area fraction w_{e,i}.
 - Eight techno-economic constraints incorporating mean water depth (<=50 m), 50-year 3-s
   extreme wind gust (<=58 m s^-1), road access (<=10 km), power-grid or hydropower access
-  (<=25 km), population-centre proximity (<=10 km), discounted LCOE (<=100 USD MWh^-1),
+  (<=25 km), population-centre proximity (10 km plus 0.95 km LandScan allowance), discounted LCOE (<=100 USD MWh^-1),
   contextual regional development fraction w_{d,i}, and wind-induced downtime share f_i.
 - Intermediate cost-viable potential (L2.5) isolating onshore access bottlenecks.
 - Stepwise constraint-accounting ledger, exact order-independent Shapley attribution,
@@ -35,7 +35,8 @@ DEPTH_MAX_M = 50.0
 GUST50_MAX_MS = 58.0
 ROAD_MAX_KM = 10.0
 GRID_MAX_KM = 25.0
-POPULATION_MAX_KM = 10.0
+POPULATION_MAX_KM = 10.0  # nominal threshold
+LANDSCAN_ALLOWANCE_KM = 0.95  # half-cell allowance on raw distances, applied once
 LCOE_MAX_USD_MWH = 100.0
 
 DEFAULT_CAPEX_USD_KWP = 900.0
@@ -153,6 +154,7 @@ def evaluate_three_level_hierarchy(
     road_threshold_km: float = ROAD_MAX_KM,
     grid_threshold_km: float = GRID_MAX_KM,
     pop_threshold_km: float = POPULATION_MAX_KM,
+    pop_allowance_km: float = LANDSCAN_ALLOWANCE_KM,
     reservoir_coverage: float = RESERVOIR_COVERAGE,
     lake_coverage: float = LAKE_COVERAGE,
     disable_component: str | None = None,
@@ -161,7 +163,7 @@ def evaluate_three_level_hierarchy(
 
     Required DataFrame columns:
       wb_id, wb_type, area_km2, specific_yield_kwh_kwp,
-      ice_days, in_wdpa_i_iv, in_wdpa_any_or_ramsar,
+      ice_days (or the archived boolean ice_area_pass), in_wdpa_i_iv, in_wdpa_any_or_ramsar,
       dryup_known, no_observed_dryup, min_to_median_area_ratio,
       depth_mean_m, gust50_ms, wind_downtime_share,
       road_dist_lower_km, road_dist_upper_km,
@@ -190,8 +192,14 @@ def evaluate_three_level_hierarchy(
     l1_gwh = capacity_mwp * specific_yield / 1000.0
 
     # --- 6 Environmental Constraints (L1 -> L2) ---
-    ice_days = df["ice_days"].to_numpy(float)
-    pass_ice = (np.isfinite(ice_days) & (ice_days <= ICE_MAX_DAYS)) if is_lower else (~np.isfinite(ice_days) | (ice_days <= ICE_MAX_DAYS))
+    if "ice_area_pass" in df:
+        gate = df["ice_area_pass"]
+        if gate.isna().any() or not pd.api.types.is_bool_dtype(gate):
+            raise ValueError("ice_area_pass must contain complete boolean flags")
+        pass_ice = gate.to_numpy(bool)
+    else:
+        ice_days = df["ice_days"].to_numpy(float)
+        pass_ice = np.where(np.isfinite(ice_days), ice_days <= ICE_MAX_DAYS, not is_lower)
 
     protected = (
         df["in_wdpa_i_iv"].to_numpy(bool)
@@ -236,7 +244,9 @@ def evaluate_three_level_hierarchy(
     pass_grid = hydropower | np.where(np.isfinite(grid_dist), grid_dist <= grid_threshold_km, not is_lower)
 
     pop_dist = df["pop_center_dist_km"].to_numpy(float)
-    pass_pop = np.where(np.isfinite(pop_dist), pop_dist <= pop_threshold_km, not is_lower)
+    if not np.isfinite(pop_allowance_km) or pop_allowance_km < 0:
+        raise ValueError("Population distance allowance must be finite and non-negative")
+    pass_pop = np.where(np.isfinite(pop_dist), pop_dist <= pop_threshold_km + pop_allowance_km, not is_lower)
 
     downtime = np.clip(df["wind_downtime_share"].to_numpy(float), 0.0, 0.99)
     lcoe = compute_lcoe_usd_mwh(

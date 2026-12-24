@@ -20,6 +20,7 @@ import pandas as pd
 from src.pipeline.fig5 import reproduce as reproduce_fig5
 from src.core.fpv_evaporation import compute_penman_water_savings
 from src.core.fpv_hierarchy_kernel import (
+    LANDSCAN_ALLOWANCE_KM,
     compute_stepwise_ledger,
     evaluate_three_level_hierarchy,
 )
@@ -27,7 +28,8 @@ from src.core.fpv_thermal import PRIMARY_SCENARIO, annual_specific_yield, monthl
 from src.core.llm_score_reconstructor import reconstruct_waterbody_weights
 
 
-def run_global_pipeline(data_root: Path, llm_dir: Path, wacc_csv: Path, out_dir: Path) -> dict[str, object]:
+def run_global_pipeline(data_root: Path, llm_dir: Path, wacc_csv: Path, out_dir: Path, *,
+                        pop_allowance_km: float = LANDSCAN_ALLOWANCE_KM) -> dict[str, object]:
     inv_path = data_root / "inventory/waterbodies_199976.parquet"
     clim_path = data_root / "climate/monthly_climatology_199976x12.parquet"
     if not inv_path.is_file() or not clim_path.is_file():
@@ -72,7 +74,8 @@ def run_global_pipeline(data_root: Path, llm_dir: Path, wacc_csv: Path, out_dir:
     summaries = []
     for protection in ("core", "conservative"):
         for endpoint in ("lower", "upper"):
-            ev = evaluate_three_level_hierarchy(inv, endpoint=endpoint, protection=protection, alpha=0.5)
+            ev = evaluate_three_level_hierarchy(inv, endpoint=endpoint, protection=protection, alpha=0.5,
+                                                pop_allowance_km=pop_allowance_km)
             tag = f"{protection}_{endpoint}"
             ev.to_parquet(out_dir / f"evaluated_{tag}.parquet", index=False)
             led = compute_stepwise_ledger(ev)
@@ -88,6 +91,8 @@ def run_global_pipeline(data_root: Path, llm_dir: Path, wacc_csv: Path, out_dir:
     pd.DataFrame(summaries).to_csv(out_dir / "global_ledger_summary.csv", index=False)
     receipt = {
         "status": "completed",
+        "population_allowance_km": pop_allowance_km,
+        "evaporation_sites": int(clim.wb_id.nunique()),
         "waterbodies_processed": int(len(inv)),
         "llm_reconstruction": llm_meta,
         "configurations_written": len(summaries),
@@ -104,6 +109,8 @@ def main() -> None:
         default=Path(os.environ.get("FPV_DATA_ROOT", "./upstream_data")),
         help="Directory containing authorized upstream inventory and climate parquets (or set $FPV_DATA_ROOT).",
     )
+    parser.add_argument("--pop-allowance-km", type=float, default=LANDSCAN_ALLOWANCE_KM,
+                        help="Allowance added to the nominal 10 km LandScan threshold (default 0.95 km).")
     parser.add_argument("--llm-dir", type=Path, default=Path("data/llm_scores"))
     parser.add_argument(
         "--wacc-csv",
@@ -111,7 +118,7 @@ def main() -> None:
         default=Path("data/aggregates/country_cost_trajectories_wacc_learning.csv"),
     )
     parser.add_argument("--out-dir", type=Path, default=Path("outputs/full_run"))
-    parser.add_argument("--fig5-only", action="store_true", help="Run the offline 15-pace check only.")
+    parser.add_argument("--fig5-only", action="store_true", help="Run the offline five-tier delivery check only.")
     parser.add_argument("--aggregates", type=Path, default=Path("data/aggregates"))
     args = parser.parse_args()
     if args.fig5_only:
@@ -122,6 +129,7 @@ def main() -> None:
         args.llm_dir.resolve(),
         args.wacc_csv.resolve(),
         args.out_dir.resolve(),
+        pop_allowance_km=args.pop_allowance_km,
     )
     # The 84 future scenarios are separate from the current inventory.
     receipt["fig5"] = reproduce_fig5(args.aggregates, args.out_dir / "fig5")

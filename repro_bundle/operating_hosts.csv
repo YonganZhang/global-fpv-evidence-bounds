@@ -1,0 +1,37 @@
+wb_id,reservoir,road10,grid25,road20_grid25,pop10,L2,L3,endpoint,plant
+2824,True,True,True,True,True,False,False,lower,Fengshan Reservoir Floating Solar
+5975,True,True,True,True,True,True,False,lower,Tainan Wushantou Dam solar farm
+6031,True,True,True,True,False,False,False,lower,Aquasol Floating Solar
+6952,True,True,True,True,True,False,False,lower,Bui Floating solar farm
+8192,True,True,True,True,True,True,False,lower,Cirata Reservoir solar farm
+8850,True,True,True,True,True,True,False,lower,Hapch'On Reservoir solar farm
+8862,True,True,True,True,True,False,False,lower,Boryeong Dam Floating Solar
+9751,True,True,True,True,True,False,False,lower,Alqueva Dam Floating solar farm
+11704,True,True,True,True,True,True,True,lower,Sirindhorn Reservoir solar farm
+12281,True,True,True,True,True,False,False,lower,Godley Floating Solar
+12664,True,True,True,True,True,True,True,lower,Queen Elizabeth II Reservoir FPV
+17110,True,True,True,True,True,False,False,lower,Del-Co Water Floating Solar
+18629,True,True,True,True,True,False,False,lower,Da Mi Reservoir FPV
+19725,True,True,True,True,True,True,True,lower,Getalsud Dam Floating Solar
+20530,True,True,True,True,True,False,False,lower,Yamakura Floating Solar
+20657,True,True,True,True,True,False,False,lower,Banja Floating Solar Plant
+189242,False,True,True,True,True,False,False,lower,Dezhou Dingzhuang Floating Solar
+192632,False,True,True,True,True,True,True,lower,Ramagundam (NTPC) II solar farm
+2824,True,True,True,True,True,False,False,upper,Fengshan Reservoir Floating Solar
+5975,True,True,True,True,True,True,False,upper,Tainan Wushantou Dam solar farm
+6031,True,True,True,True,False,False,False,upper,Aquasol Floating Solar
+6952,True,True,True,True,True,False,False,upper,Bui Floating solar farm
+8192,True,True,True,True,True,True,False,upper,Cirata Reservoir solar farm
+8850,True,True,True,True,True,True,False,upper,Hapch'On Reservoir solar farm
+8862,True,True,True,True,True,True,True,upper,Boryeong Dam Floating Solar
+9751,True,True,True,True,True,False,False,upper,Alqueva Dam Floating solar farm
+11704,True,True,True,True,True,True,True,upper,Sirindhorn Reservoir solar farm
+12281,True,True,True,True,True,True,True,upper,Godley Floating Solar
+12664,True,True,True,True,True,True,True,upper,Queen Elizabeth II Reservoir FPV
+17110,True,True,True,True,True,True,True,upper,Del-Co Water Floating Solar
+18629,True,True,True,True,True,False,False,upper,Da Mi Reservoir FPV
+19725,True,True,True,True,True,True,True,upper,Getalsud Dam Floating Solar
+20530,True,True,True,True,True,False,False,upper,Yamakura Floating Solar
+20657,True,True,True,True,True,True,True,upper,Banja Floating Solar Plant
+189242,False,True,True,True,True,False,False,upper,Dezhou Dingzhuang Floating Solar
+192632,False,True,True,True,True,True,True,upper,Ramagundam (NTPC) II solar farm

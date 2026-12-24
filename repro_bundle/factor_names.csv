@@ -1,0 +1,15 @@
+stage,bit,factor
+L1_to_L2,0,climate_ice
+L1_to_L2,1,conservation
+L1_to_L2,2,observed_dryup
+L1_to_L2,3,unknown_dryup
+L1_to_L2,4,water_level
+L1_to_L2,5,ecological_area
+L2_to_L3,0,depth
+L2_to_L3,1,wind_structural
+L2_to_L3,2,road
+L2_to_L3,3,grid
+L2_to_L3,4,population
+L2_to_L3,5,cost
+L2_to_L3,6,development_area
+L2_to_L3,7,wind_downtime

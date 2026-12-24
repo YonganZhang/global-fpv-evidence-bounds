@@ -1,0 +1,19 @@
+plant,country_or_territory,host_type,road_km_conservative,grid_km_conservative,l2_lower,l2_upper,l3_lower,l3_upper,macro_rule_exclusions
+Bui Floating solar farm,Ghana,Reservoir,10.01,16.56,N,N,N,N,"WDPA (lower adds missing records, low water, depth, road)"
+Ramagundam (NTPC) II solar farm,India,Lake*,8.84,1.42,Y,Y,Y,Y,Eligible at both endpoints
+Cirata Reservoir solar farm,Indonesia,Reservoir,9.83,0.0,Y,Y,N,N,Mean depth >50 m
+Hapch'On Reservoir solar farm,South Korea,Reservoir,9.9,0.0,Y,Y,N,N,Mean depth >50 m
+Sirindhorn Reservoir solar farm,Thailand,Reservoir,7.22,0.0,Y,Y,Y,Y,Eligible at both endpoints
+Alqueva Dam Floating solar farm,Portugal,Reservoir,6.97,0.0,N,N,N,N,Low-water surface
+Tainan Wushantou Dam solar farm,Chinese Taipei,Reservoir,7.88,2.29,Y,Y,N,N,Design gust >58 m/s
+Queen Elizabeth II Reservoir FPV,United Kingdom,Reservoir,7.66,4.39,Y,Y,Y,Y,Eligible at both endpoints
+Da Mi Reservoir FPV,Viet Nam,Reservoir,11.87,65.69,N,N,N,N,"Dry-up, low water, grid (lower adds road)"
+Del-Co Water Floating Solar,United States,Reservoir,8.03,0.22,N,Y,N,Y,Incomplete records (lower only)
+Godley Floating Solar,United Kingdom,Reservoir,6.32,0.44,N,Y,N,Y,Incomplete records (lower only)
+Aquasol Floating Solar,Colombia,Reservoir,10.25,83.54,N,N,N,N,"WDPA, low water, grid, population (lower adds road)"
+Getalsud Dam Floating Solar,India,Reservoir,8.79,3.33,Y,Y,Y,Y,Eligible at both endpoints
+Banja Floating Solar Plant,Albania,Reservoir,8.71,17.51,N,Y,N,Y,Incomplete records (lower only)
+Yamakura Floating Solar,Japan,Reservoir,9.7,1.23,N,N,N,N,"WDPA, low-water surface"
+Boryeong Dam Floating Solar,South Korea,Reservoir,11.78,11.09,N,Y,N,Y,"Incomplete records, lower road"
+Dezhou Dingzhuang Floating Solar,China,Lake*,11.26,8.8,N,N,N,N,Low-water surface (lower adds road)
+Fengshan Reservoir Floating Solar,Chinese Taipei,Reservoir,7.8,4.16,N,N,N,N,"Low-water surface, design gust >58 m/s"

@@ -1,0 +1,15 @@
+step,constraint,shapley_TWh
+L1_to_L2,climate_ice,4367.28140207865
+L1_to_L2,conservation,2576.6413149460154
+L1_to_L2,observed_dryup,451.9174412105948
+L1_to_L2,unknown_dryup,422.7638974073018
+L1_to_L2,water_level,1819.813321754764
+L1_to_L2,ecological_area,3111.0045081933986
+L2_to_L3,depth,180.5119039294224
+L2_to_L3,wind_structural,8.442535637816054
+L2_to_L3,road,342.46453056919034
+L2_to_L3,grid,305.672385956724
+L2_to_L3,population,858.3590534598792
+L2_to_L3,cost,277.13965425037765
+L2_to_L3,development_area,563.715480020868
+L2_to_L3,wind_downtime,7.602261823540056

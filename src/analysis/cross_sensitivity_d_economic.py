@@ -1,31 +1,104 @@
-"""Run in this directory with ../../.venv-fpv/bin/python -B cross_sensitivity_d_economic.py."""
-from analyze import (D,G,P,fw,baseline,np,pd,json,annuity_sums,econ,shp,CUTOFF,
-                     popfile,llm,aggregate,MAX_GRID_SAMPLE_SPACING_KM)
-from src.analysis import infrastructure_growth_20261104 as ig
-from numpy.polynomial.legendre import leggauss
-from unittest.mock import patch
+"""Validate the packaged release or recompute all 41 records from staged inputs.
 
+python -m src.analysis.cross_sensitivity_d_economic
+python -m src.analysis.cross_sensitivity_d_economic --outputs ARCHIVE --road-table MEIJER_S6.csv --out RESULTS
+
+ARCHIVE has the layout documented by connection_cost_20km_repro_20261224,
+including both futurewindows20261103 batches and their population gates.
+"""
+import argparse
+import json
+from pathlib import Path
+import sys
+import numpy as np
+import pandas as pd
+from numpy.polynomial.legendre import leggauss
+
+ROOT=Path(__file__).resolve().parents[2]
+if not __package__:
+    sys.path.insert(0,str(ROOT))
+from src.core.fpv_hierarchy_kernel import compute_shapley_losses, LANDSCAN_ALLOWANCE_KM
+from src.pipeline.connection_cost_20km_repro_20261224 import inputs, partition, distances
+
+aggregate=ROOT/'data/legacy_2016_raster'
+llm=ROOT/'data/llm_scores'
 stem='cross_sensitivity_d_economic'
+econ=pd.read_csv(aggregate/'country_cost_trajectories_wacc_learning.csv').query('scenario=="present" and year==2020').set_index('ISO3')
+CUTOFF=100.
+MAX_GRID_SAMPLE_SPACING_KM=5.
+
 def match(x,y,tol=1e-8):
     np.testing.assert_allclose(x,y,rtol=0,atol=tol)
 
-def future(inv,checks):
-    rates=ig.road_rates()
+def annuity_sums(rate):
+    t=np.arange(1,26,dtype=float)
+    discount=(1+np.asarray(rate,float)[...,None])**-t
+    return discount.sum(-1),(.995**(t-1)*discount).sum(-1)
+
+def shp(l2,t,access,ok,dev,l3):
+    active=l2>0
+    names=['depth','wind_structural','road','grid','population','cost','development_area','wind_downtime']
+    values=[t.depth_pass,t.wind_structural_pass,*access,ok,dev,1-t.wind_downtime_share.to_numpy(float)]
+    phi=compute_shapley_losses(l2[active],{n:np.asarray(v)[active] for n,v in zip(names,values)})
+    match(sum(phi.values()),l2.sum()-l3)
+    rg=phi['road']+phi['grid']
+    a=rg+phi['population']
+    c=phi['cost']
+    return dict(**{'phi8_'+n:v for n,v in phi.items()},access_loss=a,road_grid_loss=rg,
+                cost_loss=c,access_cost=a/c,road_grid_cost=rg/c)
+
+def pieces(t):
+    return dict(l2=t.L2_gwh.to_numpy(),tech=(t.depth_pass&t.wind_structural_pass).to_numpy(bool),
+                ok=t.adjusted_cost_usd_mwh.to_numpy()<=CUTOFF,
+                w=t.development_area_fraction.to_numpy()*(1-t.wind_downtime_share.to_numpy(float)))
+
+def baseline(root,inv):
+    for endpoint in ['lower','upper']:
+        t=partition(root,inv,endpoint)
+        road,grid,pop=distances(inv,'I',endpoint)
+        v=pieces(t)
+        v.update(road=road<=10,grid=grid<=25,pop=pop<=10+LANDSCAN_ALLOWANCE_KM)
+        match(v['l2']*v['tech']*v['w']*v['ok']*v['road']*v['grid']*v['pop'],t.L3_gwh)
+        yield endpoint,t,v
+
+def future(inv,checks,root,road_table):
+    tab=pd.read_csv(road_table).set_index('ISO3')
     paces={'bau':1.,'x2':2.,'x2.5':2.5,'x3':3.,'x10':10.}
-    variants=[(k,'full','continue') for k in ('expected','conservative','bound')]
     rows=[]
-    with patch.object(ig,'RATES',paces),patch.object(ig,'VARIANTS',variants):
-        for name in fw.SETS:
-            roots=fw.roots(name)
-            gate=pd.read_parquet(roots['gate'],columns=['wb_id','ssp','year','future_pass_delta_method'])
-            for path in sorted((roots['constraints']/'waterbody_partitions').glob('*__ssp*__2081_2100__central.parquet')):
-                key=tuple(path.stem.split('__'))
-                runs=ig.rows_for(key,path,inv,gate,inv[fw.DIST_COLUMNS],None,rates)
-                rows.extend(r for r in runs if r['rate']!='frozen')
+    u,v,_=distances(inv,'I','lower')
+    l,k,_=distances(inv,'I','upper')
+    def prob(a,b,d):
+        return np.clip(np.divide(d-b,a-b,out=(a<=d).astype(float),where=a>b),0,1)
+    p0=prob(u,l,10)*prob(v,k,25)
+    for name in ['.','b_ssp245_ssp370']:
+        batch=root/'futurewindows20261103'/name
+        gate=pd.read_parquet(batch/'population/population_gate.parquet',filters=[('year','==',2090)])
+        for path in sorted((batch/'constraints/full_scenario/waterbody_partitions').glob('*__ssp*__2081_2100__central.parquet')):
+            model,experiment,_,_=path.stem.split('__')
+            ssp=experiment[:4].upper()
+            sel=[('endpoint','==','lower'),('protection','==','core'),('missing_case','==','restricted')]
+            part=pd.read_parquet(path,filters=sel).set_index('wb_id').loc[inv.index]
+            p=gate[gate.ssp==ssp].set_index('wb_id').loc[inv.index,'future_pass_delta_method'].to_numpy(bool)
+            x=pieces(part)
+            B=x['l2']*x['tech']*x['ok']*x['w']*p/1000
+            static=B[(u<=10)&(v<=25)].sum()
+            match(static,part.L3_gwh.sum()/1000)
+            rate=((tab[ssp]-tab.present_km)/(35*tab.present_km)).clip(lower=0)
+            world=max(0.,(tab[ssp].sum()-tab.present_km.sum())/(35*tab.present_km.sum()))
+            rr=inv.country_iso3_v117.map(rate).fillna(world).to_numpy(float)
+            for name_rate,m in paces.items():
+                gr=1+m*rr*70
+                gg=(77.1+m*69)/77.1
+                cases={'expected':static+(B*(prob(u,l,10*gr)*prob(v,k,25*gg)-p0)).sum(),
+                       'bound':B[(u/gr<=10)&(v/gg<=25)].sum(),
+                       'conservative':B[(l/gr+(u-l)<=10)&(k/gg+(v-k)<=25)].sum()}
+                for rule,value in cases.items():
+                    rows.append(dict(model=model,experiment=experiment,mid_year=2090,rate=name_rate,
+                                     distance_rule=rule,R=static,L3=value))
     t=pd.DataFrame(rows)
     t['mult']=t.rate.map(paces)
     assert len(t)==180 and not t.duplicated(['experiment','model','mult','distance_rule']).any()
-    assert set(t.experiment)==set(fw.EXPERIMENTS) and set(t.model)==set(fw.MODELS) and t.mid_year.eq(2090).all()
+    assert t.experiment.nunique()==4 and t.model.nunique()==3 and t.mid_year.eq(2090).all()
     cf=pd.read_csv(aggregate/'bottleneck_counterfactual.csv')
     cur,=cf[cf.experiment=='current'].R
     hist=cf[cf.experiment=='historical'].set_index('model').R
@@ -41,7 +114,8 @@ def future(inv,checks):
     match(a.L3,a.L3_old,1e-6)
     match(a.R,a.R_old,1e-6)
     checks['max_abs_error_vs_72_released_1x_2x_L3']=float(abs(a.L3-a.L3_old).max())
-    old=pd.read_csv(D/'fig5-raw/fig5_trajectories.csv').query('mid_year==2090')
+    old=pd.read_csv(aggregate/'infrastructure_multiples_v18.csv').query('mid_year==2090').copy()
+    old['gain']=(old.L3-old.R)*cur/old.model.map(hist)
     b=t[t.distance_rule=='expected'].merge(old,on=['model','experiment','mult'],validate='one_to_one',suffixes=('','_prev'))
     assert len(b)==60
     match(b.gain_anchored,b.gain)
@@ -82,14 +156,10 @@ def bias():
     return out
 
 def compare(inv,terms,checks):
-    matrix=pd.read_csv(D/'matrix_2x2_comparison.csv').query('hydro and (cell=="A" or (cell=="D" and road=="all"))').set_index(['cell','endpoint'])
-    def aligned(file,col):
-        a=pd.read_parquet(file,columns=['wb_id',col]).set_index('wb_id')[col]
-        assert a.index.is_unique and set(a.index)==set(inv.index) and a.notna().all()
-        return a
-    roads=aligned(D/'grip4-vector-distances.parquet','road_vec_all_km')
-    lines=aligned(G/'gmwid-distances.parquet','2026_gmwid_line')
-    towns=aligned(popfile,'landscan')
+    matrix=pd.read_csv(aggregate/'matrix_2x2_comparison.csv').query('hydro and (cell=="A" or (cell=="D" and road=="all"))').set_index(['cell','endpoint'])
+    roads=inv.road_vec_all_km
+    lines=inv['2026_gmwid_line']
+    towns=inv.landscan
     variants=[('reference',.02,None,900),('OM1',.01,None,900),('OM3',.03,None,900)]
     variants+=[('WACC'+str(w),.02,w/100,900) for w in [4,8,12]]
     variants+=[('CAPEX'+str(c),.02,None,c) for c in [600,1200,1500]]
@@ -100,8 +170,8 @@ def compare(inv,terms,checks):
         l2=v['l2']/1000
         unit=l2*v['tech']*v['ok']*v['w']
         pop=towns.loc[t.index].to_numpy(float)
-        p=pop<=10+fw.POP_ALLOWANCE_KM
-        p20=pop<=20+fw.POP_ALLOWANCE_KM
+        p=pop<=10+LANDSCAN_ALLOWANCE_KM
+        p20=pop<=20+LANDSCAN_ALLOWANCE_KM
         assert np.array_equal(p,v['pop'])
         for cell in ('A','D'):
             if cell=='A':
@@ -142,7 +212,10 @@ def compare(inv,terms,checks):
                 match(cost,t.adjusted_cost_usd_mwh,1e-9)
                 checks['cost_max_abs_'+e]=float(abs(cost-t.adjusted_cost_usd_mwh).max())
             ok=cost<=CUTOFF
-            l3=(l2*v['tech']*ok*dev*uptime*road*grid*p).sum()
+            site_l3=l2*v["tech"]*ok*dev*uptime*road*grid*p
+            l3=site_l3.sum()
+            reservoir_share_pct=100*site_l3[r.wb_type.eq("reservoir").to_numpy()].sum()/l3
+            if name=="reference": match(reservoir_share_pct,ref.reservoir_pct)
             s=shp(l2,t,[road,grid,p],ok,dev,l3)
             # An independent integral evaluation of all eight Shapley losses.
             X=np.column_stack([t.depth_pass,t.wind_structural_pass,road,grid,p,ok,dev,uptime])[valid].astype(float)
@@ -158,84 +231,58 @@ def compare(inv,terms,checks):
                 match(l3,ref.l3)
                 for k,z in s.items():match(z,ref[k])
             out.append(dict(cell='D',endpoint=e,variant=name,om_pct=om*100,wacc_pct='national' if wacc is None else wacc*100,
-                            capex_usd_kw=cap,l3_twh=l3,**s))
+                            capex_usd_kw=cap,l3_twh=l3,reservoir_share_pct=reservoir_share_pct,**s))
     checks['max_abs_error_8factor_twh']=max(errors)
     print(pd.DataFrame(out)[['endpoint','variant','l3_twh','access_loss','cost_loss','access_cost','road_grid_cost']].to_string(index=False),flush=True)
     print(pd.DataFrame(unlock).to_string(index=False),flush=True)
     return out,unlock
 
-def main():
-    inv,terms=baseline()
-    checks={}
-    economics,unlock=compare(inv,terms,checks)
-    data=dict(d_economic=economics,unlock20=unlock,llm_bias=bias(),fig5=future(inv,checks))
-    frame=pd.concat([pd.DataFrame(rows).assign(section=k) for k,rows in data.items()],ignore_index=True)
-    assert len(frame)==41
-    frame[['section']+[col for col in frame if col!='section']].to_csv(D/(stem+'.csv'),index=False)
-    data['checks']=checks
-    data['metadata']=dict(units='Energy and Shapley losses in TWh/year. Ratios dimensionless. Bias in score units.',
-        present='core restricted, hydro linked. A raster + 2016, D GRIP4 1-5 + GMWID line. Grid 25 km. Population includes 0.95 km allowance.',
-        unlock='Sole population lock is the total unlocked by removing population alone. Both-required sites require both thresholds to change.',
-        bias='Codex minus Claude. National includes two fields per country with equal weights.',
-        fig5='2081-2100 lower, original raster and 2016 grid, full effectiveness and continued road growth. Gains relative to same-model static L3, averaged over three ESMs then four SSPs. Anchored gain scales each model by current R over historical R before averaging. Rules conservative=fixed-width, expected=primary probability, bound=upper-bound scaling.')
-    (D/(stem+'.json')).write_text(json.dumps(data,indent=2,allow_nan=False)+'\n')
-    print(checks)
 
-def archive():
-    from hashlib import sha256
-    data=json.loads((D/(stem+'.json')).read_text())
-    flat=pd.read_csv(D/(stem+'.csv'),float_precision='round_trip')
+def verify(data,archive):
+    records=[]
     for section in ['d_economic','unlock20','llm_bias','fig5']:
-        written=flat[flat.section==section].to_dict('records')
-        assert len(written)==len(data[section])
-        for a,b in zip(data[section],written):
-            for k,z in a.items():
-                if isinstance(z,str): assert b[k]==z
-                else: match(float(b[k]),z,1e-12)
-    thresholds=pd.read_csv(fw.NEW/'counterfactual/access_threshold_curves_endpoints.csv').query('experiment=="current"')
-    for r in data['unlock20']:
-        if r['cell']=='A':
-            e=r['endpoint']
-            for key,tag,road,pop in [('road_only_20_twh','road',20,10),('pop_only_20_twh','population',10,20),('joint_20_twh','all',20,20)]:
-                gain,=thresholds.query('endpoint==@e and relaxed==@tag and road_km==@road and grid_km==25 and population_km==@pop').gain
-                match(gain,r[key],1e-6)
-    print('PASS: CSV/JSON 41 rows, 6 historical A corridor gains.')
-    heading='## 路线 A 补算核验'
-    body=[heading,'D 使用 2026 GMWID 线路、GRIP4 矢量 1–5 类和水电替代条件。以下成对数值按下端 / 上端排列，能量单位为 TWh/年。共 18 组经济组合，基准成本逐行误差为零，八因子损失经独立积分复核，最大差 %.3g TWh/年。'%data['checks']['max_abs_error_8factor_twh'],
-          '**成本主导的条件**。D 在统一 WACC 12%% 时两端的成本损失均超过三项接入损失。CAPEX 为 1,200 美元/kW 时，下端接入略高，上端成本略高。只计道路和电网时，这两个情景均由成本主导。'.replace('%%','%')]
-    def pair(rows,key,n=4):
-        return ' / '.join(f'{r[key]:.{n}f}' for r in sorted(rows,key=lambda x:x['endpoint']))
-    econ=data['d_economic']
-    lines=['| D 情景 | L3 | 接入损失 | 成本损失 | 接入/成本 | 路电/成本 |','|---|---|---|---|---|---|']
-    for name in ('reference','WACC12','CAPEX1200'):
-        rr=[r for r in econ if r['variant']==name]
-        lines.append('| '+' | '.join([name]+[pair(rr,k) for k in ['l3_twh','access_loss','cost_loss','access_cost','road_grid_cost']])+' |')
-    body.append('\n'.join(lines))
-    lines=['| 20 km 增量 | 仅放宽道路 | 仅放宽人口 | 须同时放宽才释放 | 联合放宽合计 | 仅人口锁定总量 |','|---|---|---|---|---|---|']
-    for cell in ['A','D']:
-        rr=[r for r in data['unlock20'] if r['cell']==cell]
-        lines.append('| '+' | '.join([cell]+[pair(rr,k,3) for k in ['road_only_20_twh','pop_only_20_twh','both_required_20_twh','joint_20_twh','pop_sole_locked_twh']])+' |')
-    body.append('\n'.join(lines))
-    body.append('电网固定 25 km，人口保留 0.95 km 补偿。仅人口锁定总量指其他条件全满足时，完全移除人口门槛的增量，含超过 20 km 的部分。')
-    labels=['生态','维护','国家','省级']
-    body.append('有效配对均差按 Codex 减 Claude 计算，'+'，'.join(f"{label} {r['mean_bias']:+.8f}（{r['valid_pairs']} 对）" for label,r in zip(labels,data['llm_bias']))+'。国家层面 18 国各两项，先逐国平均结果相同。省级共抽取 232 个实体。')
-    body.append('**Fig. 5 末期增量**。原图下端，2016 电网和栅格道路，2081–2100 年。表内为未锚定 / 已锚定，基准分别为 %.6f / %.6f。先对各模型按现状 L3 与其历史 L3 的比值锚定，再对三模型和四情景等权平均。'%(
-              data['fig5'][0]['static_raw_twh'],data['fig5'][0]['static_anchored_twh']))
-    lines=['| 扩张速率 | 固定宽度 | 概率法 | 上界缩放 |','|---|---|---|---|']
-    for m in (1,2,2.5,3,10):
-        by={r['distance_rule']:r for r in data['fig5'] if r['mult']==m}
-        lines.append('| '+' | '.join([str(m)+'×']+[f"{by[k]['gain_raw_twh']:.4f} / {by[k]['gain_anchored_twh']:.4f}" for k in ('conservative','expected','bound')])+' |')
-    body.append('\n'.join(lines))
-    body.append('[全精度 JSON]('+stem+'.json) · [41 行 CSV]('+stem+'.csv) · [复算脚本]('+stem+'.py) · [核验日志](cross_sensitivity.log)')
-    summ=D/'summary.md'
-    before=summ.read_text().split('\n'+heading)[0].rstrip()
-    summ.write_text(before+'\n\n'+'\n\n'.join(body)+'\n')
-    manifest=D/'outputs.sha256'
-    hashes={line.split('  ',1)[1]:line.split('  ',1)[0] for line in manifest.read_text().splitlines()}
-    for name in ['summary.md',stem+'.py',stem+'.json',stem+'.csv']:
-        hashes[name]=sha256((D/name).read_bytes()).hexdigest()
-    manifest.write_text(''.join(hashes[k]+'  '+k+'\n' for k in sorted(hashes)))
+        assert len(data[section])==len(archive[section])
+        for current,ref in zip(data[section],archive[section]):
+            assert set(ref)==set(current)
+            for field,value in ref.items():
+                if isinstance(value,str):
+                    assert value==current[field],(section,field)
+                else:
+                    match(value,current[field])
+            records.append(dict(section=section,**current))
+    assert len(records)==41
+    return pd.DataFrame(records)
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--outputs',type=Path)
+    parser.add_argument('--road-table',type=Path)
+    parser.add_argument('--out',type=Path)
+    args=parser.parse_args()
+    archive=json.loads((aggregate/(stem+'.json')).read_text())
+    flat=pd.read_csv(aggregate/(stem+'.csv'),float_precision='round_trip')
+    reference=verify(archive,archive)
+    reference["wacc_pct"]=reference["wacc_pct"].astype("string")
+    flat["wacc_pct"]=flat["wacc_pct"].astype("string")
+    pd.testing.assert_frame_equal(reference,flat[reference.columns],check_dtype=False,atol=1e-9,rtol=0)
+    if not any([args.outputs,args.road_table,args.out]):
+        verify({**archive,'llm_bias':bias()},archive)
+        print('PASS 41 archived records aligned, paired-score bias recalculated. Supply staged inputs for site recomputation.')
+        return
+    if not all([args.outputs,args.road_table,args.out]):
+        parser.error('Recomputation requires --outputs, --road-table, --out together')
+    if args.out.resolve()==aggregate.resolve():
+        parser.error('Choose a separate output directory')
+    inv=inputs(args.outputs)
+    checks={}
+    economics,unlock=compare(inv,baseline(args.outputs,inv),checks)
+    data=dict(d_economic=economics,unlock20=unlock,llm_bias=bias(),
+              fig5=future(inv,checks,args.outputs,args.road_table),checks=checks,metadata=archive['metadata'])
+    frame=verify(data,archive)
+    args.out.mkdir(parents=True,exist_ok=True)
+    frame.to_csv(args.out/(stem+'.csv'),index=False)
+    (args.out/(stem+'.json')).write_text(json.dumps(data,indent=2,allow_nan=False,default=float)+'\n')
+    print('PASS 41 recomputed records matched the release',checks)
 
 if __name__=='__main__':
     main()
-    archive()
